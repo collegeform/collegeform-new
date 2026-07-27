@@ -50,7 +50,6 @@ const CollegeSinglePage = (props) => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Use cart context
     const { addToCart, isItemInCart, cartItems } = useCart();
 
     const API_URL = "https://www.collegeforms.in";
@@ -80,10 +79,8 @@ const CollegeSinglePage = (props) => {
         setSnackbar({ open: true, message, severity });
     };
 
-    // Check if callback is enabled - using correct field name
     const isCallbackEnabled = college?.isRequestcallback || false;
 
-    // Get all images including main image and additional images
     const getAllImages = () => {
         if (!college) return [];
         
@@ -99,7 +96,6 @@ const CollegeSinglePage = (props) => {
 
     const images = getAllImages();
 
-    // Image slider functions
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % images.length);
     };
@@ -121,7 +117,6 @@ const CollegeSinglePage = (props) => {
         setIsModalOpen(false);
     };
 
-    // Callback modal functions - UPDATED WITH REAL API CALL
     const openCallbackModal = () => {
         setIsCallbackModalOpen(true);
         setSubmitStatus('');
@@ -151,11 +146,10 @@ const CollegeSinglePage = (props) => {
         setSubmitStatus('');
 
         try {
-            // REAL API CALL - all fields are optional
             await axios.post(`${API_URL}/api/callbacks`, {
                 name: callbackForm.name || null,
                 mobile: callbackForm.phone || null,
-                email: null, // You can add email field if needed
+                email: null,
                 course: callbackForm.courseInterest || null,
                 collegeName: college?.name || null,
                 collegeId: id || null
@@ -176,7 +170,6 @@ const CollegeSinglePage = (props) => {
         }
     };
 
-    // Add to cart function
     const handleAddToCart = async (course, coursePricing) => {
         if (!authToken) {
             showSnackbar("Please login to add items to cart", "warning");
@@ -218,7 +211,6 @@ const CollegeSinglePage = (props) => {
         }
     };
 
-    // Auto slide functionality
     useEffect(() => {
         if (images.length > 1) {
             const interval = setInterval(() => {
@@ -259,7 +251,6 @@ const CollegeSinglePage = (props) => {
         );
     }
 
-    // Animation variants
     const fadeIn = {
         hidden: { opacity: 0, y: 20 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
@@ -281,9 +272,7 @@ const CollegeSinglePage = (props) => {
                 animate={{ opacity: 1 }}
                 className="college-detail-page"
             >
-                {/* Main Layout Grid */}
                 <div className="college-layout-grid">
-                    {/* Left Column - Content */}
                     <div className="college-content-column">
                         {/* College Header */}
                         <motion.div 
@@ -454,7 +443,7 @@ const CollegeSinglePage = (props) => {
                             )}
                         </motion.div>
 
-                        {/* Tabs Navigation */}
+                        {/* Tabs Navigation - REMOVED PLACEMENT TAB */}
                         <div className="college-tabs-nav">
                             <button 
                                 className={`college-tab-btn ${activeTab === 'overview' ? 'college-tab-active' : ''}`}
@@ -477,13 +466,7 @@ const CollegeSinglePage = (props) => {
                                 <FiPlay className="tab-icon" />
                                 Admission
                             </button>
-                            <button 
-                                className={`college-tab-btn ${activeTab === 'placement' ? 'college-tab-active' : ''}`}
-                                onClick={() => setActiveTab('placement')}
-                            >
-                                <FiAward className="tab-icon" />
-                                Placement
-                            </button>
+                            {/* ⚡ PLACEMENT TAB REMOVED */}
                         </div>
 
                         {/* Tab Content */}
@@ -597,7 +580,6 @@ const CollegeSinglePage = (props) => {
                                                                 )}
                                                             </div>
                                                             
-                                                            {/* Add to Cart Button */}
                                                             <div style={{ 
                                                                 padding: '16px', 
                                                                 borderTop: '1px solid #f0f0f0', 
@@ -723,86 +705,6 @@ const CollegeSinglePage = (props) => {
                                         )}
                                     </motion.div>
                                 )}
-
-                                {activeTab === 'placement' && (
-                                    <motion.div
-                                        key="placement"
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        className="college-tab-panel"
-                                    >
-                                        <h2 className="tab-panel-title">Placement Statistics</h2>
-                                        
-                                        {/* Placement Stats */}
-                                        <div className="placement-stats-new">
-                                            <div className="placement-stat-card">
-                                                <div className="placement-stat-value">₹{college.avgPackage || 'N/A'} LPA</div>
-                                                <div className="placement-stat-label">Average Package</div>
-                                            </div>
-                                            <div className="placement-stat-card">
-                                                <div className="placement-stat-value">₹{(college.avgPackage || 0) + 4} LPA</div>
-                                                <div className="placement-stat-label">Highest Package</div>
-                                            </div>
-                                            <div className="placement-stat-card">
-                                                <div className="placement-stat-value">92%</div>
-                                                <div className="placement-stat-label">Placement Rate</div>
-                                            </div>
-                                        </div>
-
-                                        {/* Placement Companies */}
-                                        {college.placementCompanies && college.placementCompanies.length > 0 && (
-                                            <div className="college-section">
-                                                <h3 className="section-title-2">Top Recruiters</h3>
-                                                <div className="companies-grid-new">
-                                                    {college.placementCompanies.map((company, index) => (
-                                                        <div key={index} className="company-card-new">
-                                                            <div className="company-logo-placeholder">
-                                                                {company.name ? company.name.charAt(0) : 'C'}
-                                                            </div>
-                                                            <div className="company-info">
-                                                                <div className="company-name">{company.name || `Company ${index + 1}`}</div>
-                                                                {company.avgPackage && (
-                                                                    <div className="company-package-new">₹{company.avgPackage}L</div>
-                                                                )}
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {/* Placement Highlights */}
-                                        <div className="college-section">
-                                            <h3 className="section-title-2">Placement Highlights</h3>
-                                            {college.placementHighlights && college.placementHighlights.length > 0 ? (
-                                                <div className="highlights-list-new">
-                                                    {college.placementHighlights.map((highlight, index) => (
-                                                        <div key={index} className="highlight-item-new">
-                                                            <FiCheckCircle className="highlight-bullet" />
-                                                            <span>{highlight}</span>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            ) : (
-                                                <div className="highlights-list-new">
-                                                    <div className="highlight-item-new">
-                                                        <FiCheckCircle className="highlight-bullet" />
-                                                        <span>100+ companies visited campus</span>
-                                                    </div>
-                                                    <div className="highlight-item-new">
-                                                        <FiCheckCircle className="highlight-bullet" />
-                                                        <span>50% students received multiple offers</span>
-                                                    </div>
-                                                    <div className="highlight-item-new">
-                                                        <FiCheckCircle className="highlight-bullet" />
-                                                        <span>Dedicated placement cell</span>
-                                                    </div>
-                                                </div>
-                                            )}
-                                        </div>
-                                    </motion.div>
-                                )}
                             </AnimatePresence>
                         </div>
                     </div>
@@ -826,7 +728,6 @@ const CollegeSinglePage = (props) => {
                             className="callback-modal-content-3"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            {/* Header */}
                             <div className="callback-modal-header-3">
                                 <div className="callback-modal-icon-wrapper-3">
                                     <FiPhone className="callback-modal-main-icon-3" />
@@ -839,7 +740,6 @@ const CollegeSinglePage = (props) => {
                                 </button>
                             </div>
 
-                            {/* Body */}
                             <div className="callback-modal-body-3">
                                 <h3 className="callback-modal-title-3">Request a Callback</h3>
                                 <p className="callback-modal-subtitle-3">
@@ -927,7 +827,6 @@ const CollegeSinglePage = (props) => {
                                 )}
                             </div>
 
-                            {/* Footer */}
                             <div className="callback-modal-footer-3">
                                 <p className="callback-modal-assurance-3">
                                     <FiCheckCircle className="assurance-icon-3" />

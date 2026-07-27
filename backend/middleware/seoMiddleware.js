@@ -769,7 +769,7 @@ const getDynamicMetaTags = async (url) => {
     const cleanUrl = normalizedUrl.replace(/\/$/, '');
 
     // ======================
-    // ✅ NOINDEX PAGES — Google index nahi karega
+    // ✅ NOINDEX PAGES —
     // ======================
     const noindexPages = [
       '/user/signup',
@@ -795,20 +795,15 @@ const getDynamicMetaTags = async (url) => {
       meta.keywords = "best colleges in India, college admission help, MBA entrance exams, course selection guidance, tuition fee discounts, scholarships after 12th, scholarships on tuition fees";
       meta.canonical = `${baseUrl}/`;
       meta.robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-      meta.structuredData = { 
+      meta.structuredData = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "College Forms",
         "url": baseUrl,
         "description": "India's most trusted platform for college admissions with exclusive discounts",
-        // "potentialAction": {
-        //   "@type": "SearchAction",
-        //   "target": `${baseUrl}/search?q={search_term_string}`,
-        //   "query-input": "required name=search_term_string"
-        // }
+          
       };
     }
-
     // ======================
     // COLLEGE DETAIL PAGE
     // ======================
@@ -838,7 +833,7 @@ const getDynamicMetaTags = async (url) => {
           console.error('Database error:', dbError);
         }
 
-        if (college) {
+        if (college) {     
           let city = 'India';
           let state = 'India';
           if (college.location) {
@@ -910,8 +905,8 @@ const getDynamicMetaTags = async (url) => {
             .join(' ');
           const location = urlParts.includes('bangalore') ? 'Bangalore, Karnataka' :
             urlParts.includes('delhi') ? 'Delhi' :
-            urlParts.includes('mumbai') ? 'Mumbai, Maharashtra' :
-            urlParts.includes('sonipat') || urlParts.includes('haryana') ? 'Sonipat, Haryana' : 'India';
+              urlParts.includes('mumbai') ? 'Mumbai, Maharashtra' :
+                urlParts.includes('sonipat') || urlParts.includes('haryana') ? 'Sonipat, Haryana' : 'India';
           meta.title = `${collegeName} - Courses, Fees ${currentYear}, Placements, Admissions | College Forms`;
           meta.description = `${collegeName} in ${location}. Explore courses, fee structure ${currentYear}, placement records, admission process, scholarships, and application forms. Get expert admission guidance and exclusive discounts at College Forms.`;
           meta.keywords = `${collegeName}, ${collegeName} courses, ${collegeName} fees, ${collegeName} admission, ${location.split(',')[0]} colleges, college admission help, discounted application forms`;
@@ -946,7 +941,7 @@ const getDynamicMetaTags = async (url) => {
       meta.description = `Complete step-by-step guide for college admissions. Learn how to choose the right college, prepare documents, apply online, and secure admission with expert guidance from College Forms.`;
       meta.keywords = `college admission guide, step by step admission, admission process, document preparation, college application steps`;
       meta.canonical = `${baseUrl}/step/`;
-      meta.robots = 'index, follow, max-image-preview:large';
+      meta.robots = 'index, follow, max-image-preview:large'; 
     }
     else if (cleanUrl === '/offer') {
       meta.title = `Exclusive Offers & Discounts on College Applications ${currentYear} | College Forms`;
@@ -1162,7 +1157,7 @@ const getDynamicMetaTags = async (url) => {
   return meta;
 };
 
-// Generate SEO-optimized HTML for bots
+// Generate SEO-optimized HTML for bots                                                                                                                               
 const generateBotHTML = (metaTags, url) => {
   const structuredDataHTML = metaTags.structuredData
     ? `<script type="application/ld+json">${JSON.stringify(metaTags.structuredData, null, 2)}</script>`
