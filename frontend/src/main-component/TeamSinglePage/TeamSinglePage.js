@@ -7,26 +7,26 @@ import { useParams } from 'react-router-dom';
 import Footer from '../../components/footer/Footer';
 import { useNavigate, useLocation } from "react-router-dom";
 import { useCart } from '../router/context/CartContext';
-import { 
-  FiCheckCircle, 
-  FiAward, 
-  FiBook, 
-  FiMapPin, 
-  FiFileText,
-  FiBarChart2,
-  FiChevronLeft,
-  FiChevronRight,
-  FiStar,
-  FiClock,
-  FiUsers,
-  FiGlobe,
-  FiPlay,
-  FiX,
-  FiPhone,
-  FiUser,
-  FiMessageCircle,
-  FiShoppingCart,
-  FiCheck
+import {
+    FiCheckCircle,
+    FiAward,
+    FiBook,
+    FiMapPin,
+    FiFileText,
+    FiBarChart2,
+    FiChevronLeft,
+    FiChevronRight,
+    FiStar,
+    FiClock,
+    FiUsers,
+    FiGlobe,
+    FiPlay,
+    FiX,
+    FiPhone,
+    FiUser,
+    FiMessageCircle,
+    FiShoppingCart,
+    FiCheck
 } from 'react-icons/fi';
 import "./collegeSingle.css";
 
@@ -61,7 +61,7 @@ const CollegeSinglePage = (props) => {
                 const response = await axios.get(`${API_URL}/api/colleges/${id}`);
                 const coursesResponse = await axios.get(`${API_URL}/api/courses`);
                 console.log(response.data.college);
-                
+
                 setCollege(response.data.college || response.data);
                 setAllCourses(coursesResponse.data);
 
@@ -83,7 +83,7 @@ const CollegeSinglePage = (props) => {
 
     const getAllImages = () => {
         if (!college) return [];
-        
+
         const images = [];
         if (college.image) {
             images.push(college.image);
@@ -157,7 +157,7 @@ const CollegeSinglePage = (props) => {
 
             setSubmitStatus('success');
             showSnackbar("Callback request submitted successfully!");
-            
+
             setTimeout(() => {
                 closeCallbackModal();
             }, 2000);
@@ -174,7 +174,7 @@ const CollegeSinglePage = (props) => {
         if (!authToken) {
             showSnackbar("Please login to add items to cart", "warning");
             setTimeout(() => {
-                navigate('/user/login', { 
+                navigate('/user/login', {
                     state: { from: location }
                 });
             }, 1500);
@@ -199,7 +199,7 @@ const CollegeSinglePage = (props) => {
             if (error.message.includes("login")) {
                 showSnackbar("Please login to add items to cart", "warning");
                 setTimeout(() => {
-                    navigate('/user/login', { 
+                    navigate('/user/login', {
                         state: { from: location }
                     });
                 }, 1500);
@@ -225,7 +225,7 @@ const CollegeSinglePage = (props) => {
         if (authToken) {
             navigate("/step", { state: { college } });
         } else {
-            navigate('/user/login', { 
+            navigate('/user/login', {
                 state: { from: location }
             });
         }
@@ -267,7 +267,7 @@ const CollegeSinglePage = (props) => {
     return (
         <Fragment>
             <Navbar hclass={'wpo-header-style-4'} />
-            <motion.div 
+            <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="college-detail-page"
@@ -275,7 +275,7 @@ const CollegeSinglePage = (props) => {
                 <div className="college-layout-grid">
                     <div className="college-content-column">
                         {/* College Header */}
-                        <motion.div 
+                        <motion.div
                             variants={fadeIn}
                             initial="hidden"
                             animate="visible"
@@ -284,7 +284,7 @@ const CollegeSinglePage = (props) => {
                             <div className='row' >
                                 <div className='col-md-5 order-md-1 order-2'>
                                     <h1 className="college-main-title">{college.name || 'College Name Not Available'}</h1>
-                                    
+
                                     <div className="college-meta-stack">
                                         {college.location && (
                                             <div className="college-meta-chip">
@@ -292,14 +292,14 @@ const CollegeSinglePage = (props) => {
                                                 <span className="college-meta-text">{college.location}</span>
                                             </div>
                                         )}
-                                        
+
                                         {college.rating && (
                                             <div className="college-meta-chip">
                                                 <FiStar className="college-meta-icon" />
                                                 <span className="college-meta-text">{college.rating}/5 Rating</span>
                                             </div>
                                         )}
-                                        
+
                                         {college.collegeType && college.collegeType.length > 0 && (
                                             <div className="college-meta-chip">
                                                 <FiUsers className="college-meta-icon" />
@@ -338,8 +338,8 @@ const CollegeSinglePage = (props) => {
                                             </motion.button>
                                         )}
                                         <p className="cta-note">
-                                            {isCallbackEnabled 
-                                                ? "Get personalized guidance from our experts" 
+                                            {isCallbackEnabled
+                                                ? "Get personalized guidance from our experts"
                                                 : "Secure your seat for the upcoming academic year"
                                             }
                                         </p>
@@ -350,7 +350,7 @@ const CollegeSinglePage = (props) => {
                                     <div className="main-gallery">
                                         {images.length > 0 ? (
                                             <>
-                                                <motion.img 
+                                                <motion.img
                                                     key={currentImageIndex}
                                                     src={images[currentImageIndex]}
                                                     alt={`${college.name} - Image ${currentImageIndex + 1}`}
@@ -360,7 +360,7 @@ const CollegeSinglePage = (props) => {
                                                     className="gallery-main-image"
                                                     onClick={() => openModal(currentImageIndex)}
                                                 />
-                                                
+
                                                 {images.length > 1 && (
                                                     <>
                                                         <button className="gallery-nav-btn prev-btn" onClick={prevImage}>
@@ -369,14 +369,14 @@ const CollegeSinglePage = (props) => {
                                                         <button className="gallery-nav-btn next-btn" onClick={nextImage}>
                                                             <FiChevronRight />
                                                         </button>
-                                                        
+
                                                         <div className="gallery-counter">
                                                             {currentImageIndex + 1} / {images.length}
                                                         </div>
 
                                                         <div className="auto-slide-dots">
                                                             {images.map((_, index) => (
-                                                                <div 
+                                                                <div
                                                                     key={index}
                                                                     className={`auto-slide-dot ${index === currentImageIndex ? 'active' : ''}`}
                                                                     onClick={() => goToImage(index)}
@@ -398,7 +398,7 @@ const CollegeSinglePage = (props) => {
                         </motion.div>
 
                         {/* Quick Stats */}
-                        <motion.div 
+                        <motion.div
                             variants={staggerContainer}
                             initial="hidden"
                             animate="visible"
@@ -445,21 +445,21 @@ const CollegeSinglePage = (props) => {
 
                         {/* Tabs Navigation - REMOVED PLACEMENT TAB */}
                         <div className="college-tabs-nav">
-                            <button 
+                            <button
                                 className={`college-tab-btn ${activeTab === 'overview' ? 'college-tab-active' : ''}`}
                                 onClick={() => setActiveTab('overview')}
                             >
                                 <FiGlobe className="tab-icon" />
                                 Overview
                             </button>
-                            <button 
+                            <button
                                 className={`college-tab-btn ${activeTab === 'courses' ? 'college-tab-active' : ''}`}
                                 onClick={() => setActiveTab('courses')}
                             >
                                 <FiBook className="tab-icon" />
                                 Courses
                             </button>
-                            <button 
+                            <button
                                 className={`college-tab-btn ${activeTab === 'admission' ? 'college-tab-active' : ''}`}
                                 onClick={() => setActiveTab('admission')}
                             >
@@ -484,7 +484,7 @@ const CollegeSinglePage = (props) => {
                                         <p className="college-description">
                                             {college.description || college.shortDescription || 'No description available.'}
                                         </p>
-                                        
+
                                         {/* Key Highlights */}
                                         {college.keyHighlights && college.keyHighlights.length > 0 && (
                                             <div className="college-section">
@@ -526,19 +526,19 @@ const CollegeSinglePage = (props) => {
                                         className="college-tab-panel"
                                     >
                                         <h2 className="tab-panel-title">Courses Offered</h2>
-                                        
+
                                         {college.courses && college.courses.length > 0 ? (
                                             <div className="courses-container">
                                                 {college.courses.map((course, i) => {
-                                                    const coursePricing = college.coursePricing?.find(cp => 
+                                                    const coursePricing = college.coursePricing?.find(cp =>
                                                         cp.courseName === course
                                                     );
                                                     const isCourseInCart = isItemInCart(college.id || college._id, course);
-                                                    
+
                                                     return (
-                                                        <motion.div 
+                                                        <motion.div
                                                             whileHover={{ y: -4 }}
-                                                            key={i} 
+                                                            key={i}
                                                             className="course-card-new"
                                                         >
                                                             <div className="course-card-header">
@@ -571,7 +571,7 @@ const CollegeSinglePage = (props) => {
                                                                         )}
                                                                     </div>
                                                                 )}
-                                                                
+
                                                                 {coursePricing?.seatsAvailable && (
                                                                     <div className="seats-info">
                                                                         <FiUsers className="seats-icon" />
@@ -579,11 +579,11 @@ const CollegeSinglePage = (props) => {
                                                                     </div>
                                                                 )}
                                                             </div>
-                                                            
-                                                            <div style={{ 
-                                                                padding: '16px', 
-                                                                borderTop: '1px solid #f0f0f0', 
-                                                                marginTop: '12px' 
+
+                                                            <div style={{
+                                                                padding: '16px',
+                                                                borderTop: '1px solid #f0f0f0',
+                                                                marginTop: '12px'
                                                             }}>
                                                                 {isCourseInCart ? (
                                                                     <motion.button
@@ -612,7 +612,7 @@ const CollegeSinglePage = (props) => {
                                                                     </motion.button>
                                                                 ) : (
                                                                     <motion.button
-                                                                        whileHover={{ 
+                                                                        whileHover={{
                                                                             scale: 1.02,
                                                                             backgroundColor: '#002244',
                                                                             boxShadow: '0 4px 12px rgba(0, 51, 102, 0.4)'
@@ -732,7 +732,7 @@ const CollegeSinglePage = (props) => {
                                 <div className="callback-modal-icon-wrapper-3">
                                     <FiPhone className="callback-modal-main-icon-3" />
                                 </div>
-                                <button 
+                                <button
                                     className="callback-modal-close-btn-3"
                                     onClick={closeCallbackModal}
                                 >
@@ -854,11 +854,11 @@ const CollegeSinglePage = (props) => {
                         color: 'white',
                         fontWeight: '600',
                         boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                        backgroundColor: 
+                        backgroundColor:
                             snackbar.severity === 'success' ? '#10b981' :
-                            snackbar.severity === 'error' ? '#ef4444' :
-                            snackbar.severity === 'warning' ? '#f59e0b' :
-                            snackbar.severity === 'info' ? '#3b82f6' : '#003366',
+                                snackbar.severity === 'error' ? '#ef4444' :
+                                    snackbar.severity === 'warning' ? '#f59e0b' :
+                                        snackbar.severity === 'info' ? '#3b82f6' : '#003366',
                         minWidth: '300px',
                         display: 'flex',
                         alignItems: 'center',
@@ -870,7 +870,7 @@ const CollegeSinglePage = (props) => {
                     {snackbar.severity === 'warning' && <FiCheckCircle style={{ fontSize: '18px' }} />}
                     {snackbar.severity === 'info' && <FiCheckCircle style={{ fontSize: '18px' }} />}
                     {snackbar.message}
-                    <button 
+                    <button
                         onClick={() => setSnackbar({ ...snackbar, open: false })}
                         style={{
                             background: 'none',
