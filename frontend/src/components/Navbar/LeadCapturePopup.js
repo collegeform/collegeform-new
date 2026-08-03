@@ -15,15 +15,19 @@ const MAX_SHOWS_PER_SESSION = 2;
 
 const THEME = {
     bg: "#FFFFFF",
-    overlay: "rgba(0,0,0,0.55)",
+    overlay: "rgba(0,0,0,0.65)",
     heading: "#000000",
     text: "#333333",
     inputBorder: "#CCCCCC",
     inputBg: "#FFFFFF",
-    accentText: "#000000",
-    buttonGradient: "#000000",
+    accentText: "#1a56db", // Blue
+    buttonGradient: "linear-gradient(135deg, #1a56db, #2563eb)", // Blue gradient
+    buttonHover: "#1e40af", // Darker blue
     buttonText: "#FFFFFF",
     close: "#000000",
+    successBg: "#dbeafe", // Light blue background for success
+    successText: "#1a56db", // Blue text for success
+    errorText: "#dc2626", // Red for errors
 };
 
 const getShownCount = () => Number(sessionStorage.getItem(SHOWN_COUNT_KEY) || 0);
@@ -143,7 +147,7 @@ const LeadCapturePopup = () => {
                     padding: "28px 24px",
                     textAlign: "center",
                     position: "relative",
-                    boxShadow: "0 20px 60px rgba(0,0,0,0.25)",
+                    boxShadow: "0 20px 60px rgba(26, 86, 219, 0.15)",
                 }}
             >
                 <span
@@ -156,30 +160,49 @@ const LeadCapturePopup = () => {
                         cursor: "pointer",
                         fontSize: "18px",
                         lineHeight: 1,
+                        fontWeight: 700,
+                        transition: "transform 0.2s ease",
                     }}
                     aria-label="Close"
+                    onMouseEnter={(e) => e.target.style.transform = "scale(1.2)"}
+                    onMouseLeave={(e) => e.target.style.transform = "scale(1)"}
                 >
                     ×
                 </span>
 
                 {!submitted ? (
                     <>
-                        <p
+                        <div
                             style={{
+                                display: "inline-block",
+                                background: "#dbeafe",
+                                color: "#1a56db",
+                                padding: "4px 12px",
+                                borderRadius: "20px",
                                 fontSize: "11px",
                                 letterSpacing: "0.06em",
                                 textTransform: "uppercase",
-                                color: THEME.accentText,
-                                margin: "0 0 8px",
                                 fontWeight: 700,
+                                marginBottom: "12px",
                             }}
                         >
                             Free counselling
-                        </p>
-                        <h3 style={{ fontSize: "19px", fontWeight: 700, color: THEME.heading, margin: "0 0 6px" }}>
+                        </div>
+                        <h3 style={{
+                            fontSize: "19px",
+                            fontWeight: 700,
+                            color: THEME.heading,
+                            margin: "0 0 6px",
+                            lineHeight: 1.3
+                        }}>
                             Not sure which college is right for you?
                         </h3>
-                        <p style={{ fontSize: "13.5px", color: THEME.text, margin: "0 0 20px" }}>
+                        <p style={{
+                            fontSize: "13.5px",
+                            color: THEME.text,
+                            margin: "0 0 20px",
+                            lineHeight: 1.5
+                        }}>
                             Share your details, our counsellor calls you within 24 hours — free of cost.
                         </p>
 
@@ -202,7 +225,10 @@ const LeadCapturePopup = () => {
                                     fontSize: "14px",
                                     outline: "none",
                                     boxSizing: "border-box",
+                                    transition: "border-color 0.3s ease",
                                 }}
+                                onFocus={(e) => e.target.style.borderColor = "#1a56db"}
+                                onBlur={(e) => e.target.style.borderColor = THEME.inputBorder}
                             />
                             <input
                                 type="tel"
@@ -222,7 +248,10 @@ const LeadCapturePopup = () => {
                                     fontSize: "14px",
                                     outline: "none",
                                     boxSizing: "border-box",
+                                    transition: "border-color 0.3s ease",
                                 }}
+                                onFocus={(e) => e.target.style.borderColor = "#1a56db"}
+                                onBlur={(e) => e.target.style.borderColor = THEME.inputBorder}
                             />
                             <input
                                 type="email"
@@ -241,11 +270,21 @@ const LeadCapturePopup = () => {
                                     fontSize: "14px",
                                     outline: "none",
                                     boxSizing: "border-box",
+                                    transition: "border-color 0.3s ease",
                                 }}
+                                onFocus={(e) => e.target.style.borderColor = "#1a56db"}
+                                onBlur={(e) => e.target.style.borderColor = THEME.inputBorder}
                             />
 
                             {error && (
-                                <p style={{ color: "#F9406C", fontSize: "13px", margin: "0 0 12px" }}>{error}</p>
+                                <p style={{
+                                    color: THEME.errorText,
+                                    fontSize: "13px",
+                                    margin: "0 0 12px",
+                                    textAlign: "left"
+                                }}>
+                                    {error}
+                                </p>
                             )}
 
                             <button
@@ -262,6 +301,17 @@ const LeadCapturePopup = () => {
                                     borderRadius: "8px",
                                     cursor: submitting ? "not-allowed" : "pointer",
                                     opacity: submitting ? 0.7 : 1,
+                                    transition: "transform 0.2s ease, box-shadow 0.3s ease",
+                                }}
+                                onMouseEnter={(e) => {
+                                    if (!submitting) {
+                                        e.target.style.transform = "translateY(-2px)";
+                                        e.target.style.boxShadow = "0 8px 25px rgba(26, 86, 219, 0.3)";
+                                    }
+                                }}
+                                onMouseLeave={(e) => {
+                                    e.target.style.transform = "translateY(0)";
+                                    e.target.style.boxShadow = "none";
                                 }}
                             >
                                 {submitting ? "Sending..." : "Get a call back"}
@@ -270,17 +320,48 @@ const LeadCapturePopup = () => {
 
                         <p
                             onClick={closePopup}
-                            style={{ fontSize: "12px", color: THEME.close, margin: "14px 0 0", cursor: "pointer" }}
+                            style={{
+                                fontSize: "12px",
+                                color: "#6b7280",
+                                margin: "14px 0 0",
+                                cursor: "pointer",
+                                transition: "color 0.2s ease",
+                                textDecoration: "underline",
+                                textUnderlineOffset: "2px"
+                            }}
+                            onMouseEnter={(e) => e.target.style.color = "#1a56db"}
+                            onMouseLeave={(e) => e.target.style.color = "#6b7280"}
                         >
                             Maybe later
                         </p>
                     </>
                 ) : (
-                    <div style={{ padding: "20px 0" }}>
-                        <p style={{ fontSize: "17px", fontWeight: 700, color: THEME.heading, margin: "0 0 6px" }}>
+                    <div style={{
+                        padding: "20px 0",
+                        background: THEME.successBg,
+                        borderRadius: "12px",
+                        margin: "10px 0"
+                    }}>
+                        <div style={{
+                            fontSize: "48px",
+                            marginBottom: "12px"
+                        }}>
+                            ✅
+                        </div>
+                        <p style={{
+                            fontSize: "17px",
+                            fontWeight: 700,
+                            color: THEME.successText,
+                            margin: "0 0 6px"
+                        }}>
                             Got it!
                         </p>
-                        <p style={{ fontSize: "13.5px", color: THEME.text, margin: 0 }}>
+                        <p style={{
+                            fontSize: "13.5px",
+                            color: THEME.text,
+                            margin: 0,
+                            lineHeight: 1.5
+                        }}>
                             Our counsellor will call you shortly.
                         </p>
                     </div>

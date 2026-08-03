@@ -1630,6 +1630,27 @@ const getDynamicMetaTags = async (url) => {
               "provider": { "@type": "Organization", "name": college.name }
             }));
           }
+          // ✅ FIX: pass the real college record through so generateBotHTML can
+          // render actual courses/fees/placements/admission info instead of
+          // generic placeholder cards (previously this data was fetched but discarded).
+          meta.pageData = {
+            type: 'college',
+            name: college.name,
+            location: college.location,
+            city,
+            state,
+            courses: college.courses || [],
+            minFees: college.minFees,
+            maxFees: college.maxFees,
+            avgPackage: college.avgPackage,
+            rating: college.rating,
+            coursePricing: college.coursePricing || [],
+            admissionProcess: college.admissionProcess || null,
+            importantDates: college.importantDates || [],
+            placementStats: college.placementStats || null,
+            placementCompanies: college.placementCompanies || [],
+            keyHighlights: college.keyHighlights || []
+          };
         } else {
           const urlParts = slug.split('-');
           const collegeName = urlParts
@@ -1796,6 +1817,16 @@ const getDynamicMetaTags = async (url) => {
                   }))
                 };
               }
+              // ✅ FIX: pass full blog content + faqs through so generateBotHTML can
+              // render the actual article body for crawlers instead of a generic list.
+              meta.pageData = {
+                type: 'blog',
+                title: blog.title,
+                author: blog.author,
+                category: blog.category,
+                content: blog.content || '',
+                faqs: blog.faqs || []
+              };
             } else {
               const blogTitle = slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
               meta.title = `${blogTitle} - College Admission Blog | College Forms`;
@@ -1908,30 +1939,49 @@ const generateBotHTML = (metaTags, url) => {
   let pageType = 'website';
   let pageSpecificContent = '';
 
+  // Small helper: strip any stray script/style tags from stored rich-text HTML
+  // before it gets echoed into the bot-facing page (defense in depth — this is
+  // trusted admin-authored content, but crawlers still get raw HTML from us).
+  const sanitizeRichHtml = (html) =>
+    (html || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<style[\s\S]*?<\/style>/gi, '');
+
+  const pd = metaTags.pageData || null;
+
   if (isBlogPage) {
     pageType = 'article';
     const blogTitle = metaTags.title.replace(' | College Forms Blog', '');
-    pageSpecificContent = `
+
+    if (pd && pd.type === 'blog' && pd.content) {
+      // ✅ Real article body, not a generic bullet list — this is what actually
+      // gets indexed, so it needs to be the real, unique content.
+      const faqHtml = pd.faqs && pd.faqs.length > 0 ? `
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-block">
+          ${pd.faqs.map(f => `<div class="faq-item"><h4>${f.question}</h4><p>${f.answer}</p></div>`).join('\n          ')}
+        </div>` : '';
+
+      pageSpecificContent = `
       <div class="blog-content">
         <h2>${blogTitle}</h2>
         <div class="blog-meta">
-          <span class="author">By: ${metaTags.author || 'College Forms'}</span>
-          <span class="date">Published: ${new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          <span class="author">By: ${pd.author || metaTags.author || 'College Forms'}</span>
+          ${pd.category ? `<span class="category">Category: ${pd.category}</span>` : ''}
         </div>
-        <div class="blog-excerpt"><p>${metaTags.description}</p></div>
-        <h3>Key Takeaways</h3>
-        <ul class="content-list">
-          <li>Expert insights on college admissions and education</li>
-          <li>Latest trends in education and career opportunities</li>
-          <li>Practical tips for entrance exam preparation</li>
-          <li>Scholarship and financial aid information</li>
-          <li>Career guidance and future prospects</li>
-        </ul>
-        <div class="highlight-box">
-          <h3>About College Forms Blog</h3>
-          <p>Our blog provides expert guidance on college admissions, entrance exams, career choices, and educational trends.</p>
+        <div class="blog-body">
+          ${sanitizeRichHtml(pd.content)}
         </div>
+        ${faqHtml}
       </div>`;
+    } else {
+      // Fallback for blogs that couldn't be matched in the DB (still not fake content —
+      // just narrower, based only on what's derivable from the URL/meta).
+      pageSpecificContent = `
+      <div class="blog-content">
+        <h2>${blogTitle}</h2>
+        <div class="blog-meta"><span class="author">By: ${metaTags.author || 'College Forms'}</span></div>
+        <div class="blog-excerpt"><p>${metaTags.description}</p></div>
+      </div>`;
+    }
   } else if (isBlogList) {
     pageSpecificContent = `
       <div class="blog-listing">
@@ -1946,21 +1996,79 @@ const generateBotHTML = (metaTags, url) => {
       </div>`;
   } else if (isCollegePage) {
     const collegeName = metaTags.title.split(' - ')[0];
-    pageSpecificContent = `
+
+    if (pd && pd.type === 'college') {
+      const feeRangeText = pd.minFees && pd.maxFees
+        ? `₹${pd.minFees.toLocaleString('en-IN')} – ₹${pd.maxFees.toLocaleString('en-IN')} per year`
+        : 'Fee details available on request';
+
+      // Course-wise pricing (coursePricing: courseName, originalFees, discountedFees, duration, eligibility)
+      const coursePricingHtml = pd.coursePricing && pd.coursePricing.length > 0
+        ? `<ul class="content-list">${pd.coursePricing.map(cp =>
+            `<li>${cp.courseName || ''}${cp.duration ? ` (${cp.duration})` : ''}${cp.discountedFees ? ` — ₹${cp.discountedFees.toLocaleString('en-IN')}${cp.originalFees && cp.originalFees > cp.discountedFees ? ` <s>₹${cp.originalFees.toLocaleString('en-IN')}</s>` : ''}` : ''}${cp.eligibility ? ` — Eligibility: ${cp.eligibility}` : ''}</li>`
+          ).join('')}</ul>`
+        : (pd.courses && pd.courses.length > 0
+            ? `<ul class="content-list">${pd.courses.map(c => `<li>${c}</li>`).join('')}</ul>`
+            : `<p>Course list available on the college page.</p>`);
+
+      // Placement stats (year, averagePackage, highestPackage, placementPercentage) + companies (name, avgPackage, studentsPlaced)
+      const hasPlacementData = (pd.placementStats && pd.placementStats.length > 0) || (pd.placementCompanies && pd.placementCompanies.length > 0);
+      const placementHtml = hasPlacementData
+        ? `<div class="highlight-box">
+            <h3>Placement Record</h3>
+            ${pd.avgPackage ? `<p>Average placement package: ₹${pd.avgPackage.toLocaleString('en-IN')} LPA</p>` : ''}
+            ${pd.placementStats && pd.placementStats.length > 0 ? `<ul class="content-list">${pd.placementStats.map(s =>
+              `<li>${s.year || ''}: Average ₹${(s.averagePackage || 0).toLocaleString('en-IN')} LPA, Highest ₹${(s.highestPackage || 0).toLocaleString('en-IN')} LPA, ${s.placementPercentage || 0}% students placed</li>`
+            ).join('')}</ul>` : ''}
+            ${pd.placementCompanies && pd.placementCompanies.length > 0 ? `<p>Recruiting companies: ${pd.placementCompanies.map(c => c.name).filter(Boolean).join(', ')}</p>` : ''}
+           </div>`
+        : '';
+
+      // Admission process steps (step, title, description, duration)
+      const admissionHtml = pd.admissionProcess && pd.admissionProcess.length > 0
+        ? `<div class="highlight-box"><h3>Admission Process</h3><ol class="content-list">${pd.admissionProcess
+            .sort((a, b) => (a.step || 0) - (b.step || 0))
+            .map(s => `<li><strong>${s.title || ''}</strong>${s.description ? `: ${s.description}` : ''}${s.duration ? ` (${s.duration})` : ''}</li>`).join('')}</ol></div>`
+        : '';
+
+      // Important dates (event, date, description)
+      const datesHtml = pd.importantDates && pd.importantDates.length > 0
+        ? `<h3>Important Dates</h3><ul class="content-list">${pd.importantDates.map(d =>
+            `<li>${d.event || ''}${d.date ? `: ${new Date(d.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}` : ''}${d.description ? ` — ${d.description}` : ''}</li>`
+          ).join('')}</ul>`
+        : '';
+
+      // Key highlights (title, description)
+      const highlightsHtml = pd.keyHighlights && pd.keyHighlights.length > 0
+        ? `<h3>Key Highlights</h3><ul class="content-list">${pd.keyHighlights.map(h =>
+            `<li><strong>${h.title || ''}</strong>${h.description ? `: ${h.description}` : ''}</li>`
+          ).join('')}</ul>`
+        : '';
+
+      pageSpecificContent = `
       <div class="college-content">
-        <h2>${collegeName} Information</h2>
+        <h2>${collegeName} — ${pd.location || ''}</h2>
         <p>${metaTags.description}</p>
+        <h3>Courses Offered</h3>
+        ${coursePricingHtml}
         <div class="highlight-box">
-          <h3>College Overview</h3>
-          <p>Get complete details about ${collegeName} including courses, fees, placements, and admission process.</p>
+          <h3>Fee Structure</h3>
+          <p>${feeRangeText}</p>
         </div>
-        <div class="features-grid">
-          <div class="feature-card"><h4>🎓 Courses Offered</h4><p>UG and PG programs</p></div>
-          <div class="feature-card"><h4>💰 Fee Structure</h4><p>Detailed fees with scholarships</p></div>
-          <div class="feature-card"><h4>📈 Placements</h4><p>Placement records and companies</p></div>
-          <div class="feature-card"><h4>📝 Admission</h4><p>Complete admission guidance</p></div>
-        </div>
+        ${placementHtml}
+        ${admissionHtml}
+        ${datesHtml}
+        ${highlightsHtml}
       </div>`;
+    } else {
+      // Fallback when the college couldn't be matched in the DB — keep this
+      // narrower rather than inventing generic claims about the college.
+      pageSpecificContent = `
+      <div class="college-content">
+        <h2>${collegeName}</h2>
+        <p>${metaTags.description}</p>
+      </div>`;
+    }
   } else {
     pageSpecificContent = `
       <div class="highlight-box">
