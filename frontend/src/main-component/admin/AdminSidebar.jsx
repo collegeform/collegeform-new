@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Divider, List, ListItem, ListItemText, ListItemIcon, Typography } from "@mui/material";
-import { FaTachometerAlt, FaUsers, FaCog, FaChartBar, FaSignOutAlt } from "react-icons/fa"; // Importing icons from React Icons
+import { FaTachometerAlt, FaUsers, FaCog, FaChartBar, FaSignOutAlt, FaHandshake, FaPhoneAlt } from "react-icons/fa"; // Importing icons from React Icons
 import { Link, useLocation } from "react-router-dom";
 import LogoutButton from "./LogoutButton";
 
@@ -15,6 +15,8 @@ const menuItems = [
   { text: "logos", icon: <FaUsers />, path: "/admin/addlogo", section: "uploads" },
   { text: "Users", icon: <FaUsers />, path: "/admin/users", section: "user-management" },
   { text: "Details", icon: <FaCog />, path: "/admin/upload", section: "uploads" },
+  { text: "Coaching Partners", icon: <FaHandshake />, path: "/admin/coaching-centers", section: "coaching-crm" },
+  { text: "Partner Students (Telecalling)", icon: <FaPhoneAlt />, path: "/admin/coaching-leads", section: "coaching-crm" },
 ];
 
 const AdminSidebar = () => {
@@ -127,6 +129,43 @@ const AdminSidebar = () => {
       <List>
         {menuItems
           .filter((item) => item.section === "user-management")
+          .map((item) => (
+            <ListItem
+              button
+              key={item.text}
+              component={Link}
+              to={item.path}
+              sx={{
+                color: "#333",
+                backgroundColor: location.pathname === item.path ? "#e7e7ff" : "transparent",
+                "&:hover": {
+                  backgroundColor: "#e7e7ff",
+                  borderRadius: "8px",
+                },
+                padding: "10px 16px",
+                borderRadius: "8px",
+                transition: "background 0.3s ease",
+                "&:active": {
+                  backgroundColor: "#e7e7ff",
+                },
+                borderRight: location.pathname === item.path ? "4px solid #696cff" : "none",
+              }}
+            >
+              <ListItemIcon sx={{ color: "#333" }}>{item.icon}</ListItemIcon>
+              <ListItemText primary={item.text} />
+            </ListItem>
+          ))}
+      </List>
+
+      <Divider sx={{ borderColor: "rgba(0, 0, 0, 0.2)", mt: 2, mb: 2 }} />
+
+      {/* Coaching Partner CRM Section */}
+      <Typography variant="subtitle2" sx={{ fontWeight: "bold", color: "#333", mb: 1 }}>
+        Coaching Partner CRM
+      </Typography>
+      <List>
+        {menuItems
+          .filter((item) => item.section === "coaching-crm")
           .map((item) => (
             <ListItem
               button

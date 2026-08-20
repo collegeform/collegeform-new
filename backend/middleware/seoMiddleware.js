@@ -1478,6 +1478,7 @@ const getDynamicMetaTags = async (url) => {
   const currentYear = new Date().getFullYear();
   const normalizedUrl = normalizeUrl(url);
 
+  
   let meta = {
     title: "India's most preferred and trusted online platform for discounted College Applications | College Forms",
     description: "Explore top colleges, best courses after 12th, MBA & BBA entrance exams, and get expert college admission help. Discover scholarships, discounts on forms, and college guidance at CollegeForms.in.",

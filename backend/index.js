@@ -37,6 +37,10 @@ import callbackRoutes from "./routes/callbackRoutes.js";
 import managexams from "./routes/managexams.js";
 import examEnquiryRoutes from "./routes/examenquiry.js";
 import bannerEnquiryRoutes from './routes/bannerEnquiries.js';
+import coachingAuthRoutes from './routes/coachingAuthRoutes.js';
+import coachingLeadRoutes from './routes/coachingLeadRoutes.js';
+import adminCoachingRoutes from './routes/adminCoachingRoutes.js';
+
 import { startCleanupService } from './services/cleanupService.js';
 import {
   blogCanonicalFix,
@@ -189,6 +193,9 @@ app.use("/api/callbacks", callbackRoutes);
 app.use("/api/managexams", managexams);
 app.use('/api', examEnquiryRoutes);
 app.use('/api/banner-enquiries', bannerEnquiryRoutes);
+app.use('/api/coaching', coachingAuthRoutes);
+app.use('/api/coaching', coachingLeadRoutes);
+app.use('/api/admin', adminCoachingRoutes);
 
 // 9. ✅ React build — Normal users ke liye (bots yahan tak nahi aate)
 app.use(express.static(path.join(__dirname, "../frontend/build")));

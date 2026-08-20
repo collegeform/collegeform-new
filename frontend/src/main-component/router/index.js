@@ -69,6 +69,17 @@ import CompetitiveExams from './components/CompetitiveExams.jsx';
 import Admincourseexams from './admin/Admincourseexams.js';
 import BannerInquiry from './admin/BannerInquiry.jsx';
 import ExamEnquiries from './admin/ExamEnquiries.jsx';
+
+// Coaching Center CRM - admin side
+import AdminCoachingCenters from './admin/AdminCoachingCenters.jsx';
+import AdminCoachingLeads from './admin/AdminCoachingLeads.jsx';
+
+// Coaching Center CRM - partner-facing portal (separate login, /partner/*)
+import CoachingLogin from '../coaching-portal/CoachingLogin.jsx';
+import CoachingChangePassword from '../coaching-portal/CoachingChangePassword.jsx';
+import CoachingProtected from '../coaching-portal/CoachingProtected.jsx';
+import CoachingDashboard from '../coaching-portal/CoachingDashboard.jsx';
+import CoachingLeads from '../coaching-portal/CoachingLeads.jsx';
 import DefaultSEO from '../../components/DefaultSEO.jsx';
 import Universalform from './components/Universalform.jsx';
 const AllRoute = () => {
@@ -118,6 +129,10 @@ const AllRoute = () => {
                       <Route path="/colleges/add" element={<AddCollegePage />} />
 
 <Route path="/callbacks" element={<Requestcallback />} />
+
+                      {/* Coaching Center CRM */}
+                      <Route path="coaching-centers" element={<AdminCoachingCenters />} />
+                      <Route path="coaching-leads" element={<AdminCoachingLeads />} />
                     </Routes>
                   </AdminLayout>
                 </AdminProtected>
@@ -125,6 +140,26 @@ const AllRoute = () => {
             />
 
             <Route path="/admin/login" element={<AuthLogin />} />
+
+            {/* Coaching Partner CRM portal - separate login from College Forms admin */}
+            <Route path="/partner/login" element={<CoachingLogin />} />
+            <Route path="/partner/change-password" element={<CoachingChangePassword />} />
+            <Route
+              path="/partner/dashboard"
+              element={
+                <CoachingProtected>
+                  <CoachingDashboard />
+                </CoachingProtected>
+              }
+            />
+            <Route
+              path="/partner/students"
+              element={
+                <CoachingProtected>
+                  <CoachingLeads />
+                </CoachingProtected>
+              }
+            />
 
             <Route path="/" element={<Homepage />} />
             <Route path="/video" element={<VideoCarousel />} />
