@@ -6,6 +6,7 @@ import { Modal, Box, IconButton } from '@mui/material';
 import "./offer.css";
 import Navbar from '../../../components/Navbar/Navbar';
 import Footer from '../../../components/footer/Footer';
+import SEO from './SEO';
 
 const OffersPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -140,6 +141,11 @@ const OffersPage = () => {
 
   return (
     <>
+    <SEO
+      title="Exclusive Offers & Discounts on College Applications | College Forms"
+      description="Get exclusive discounts and special offers on college application forms. Save money on admission fees with our limited-time offers for engineering, medical, management colleges."
+      canonical="/offer/"
+    />
     <Navbar/>
         <div className="offers-page">
       {showConfetti && <Confetti width={width} height={height} recycle={false} numberOfPieces={200} gravity={0.3} />}

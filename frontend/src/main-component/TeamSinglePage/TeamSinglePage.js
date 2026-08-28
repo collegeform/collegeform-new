@@ -29,6 +29,7 @@ import {
     FiCheck
 } from 'react-icons/fi';
 import "./collegeSingle.css";
+import SEO from '../router/components/SEO';
 
 const CollegeSinglePage = (props) => {
     const { id } = useParams();
@@ -231,23 +232,61 @@ const CollegeSinglePage = (props) => {
         }
     };
 
+    // SEO data for this college page. Without this, every /college/:id page
+    // was silently inheriting the homepage's canonical tag from <DefaultSEO/>,
+    // which told Google every college page was a duplicate of the homepage.
+    const currentYear = new Date().getFullYear();
+    const seoCanonical = `/college/${id}/`;
+    const seoDescriptionSource = (college?.shortDescription || college?.description || '')
+        .toString()
+        .replace(/<[^>]*>/g, '')
+        .trim();
+    const seoTitle = college
+        ? `${college.name} - Courses, Fees ${currentYear}, Placements, Admissions | College Forms`
+        : 'College Details | College Forms';
+    const seoDescription = college
+        ? `${college.name}${college.location ? ` located in ${college.location}` : ''}. ${seoDescriptionSource.substring(0, 150)} Get complete admission guidance, fees, courses and application process for ${currentYear}.`.trim()
+        : 'Get complete college details including admission process, courses, fees, and placement records.';
+    const seoImage = college?.image ? `https://www.collegeforms.in${college.image}` : undefined;
+    const seoStructuredData = college ? {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": college.name,
+        "description": seoDescriptionSource.substring(0, 200),
+        "url": `https://www.collegeforms.in/college/${id}/`,
+        ...(college.image ? { "image": `https://www.collegeforms.in${college.image}` } : {}),
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": college.location ? college.location.split(',')[0]?.trim() : 'India',
+            "addressCountry": "IN"
+        }
+    } : null;
+
     if (loading) {
         return (
-            <div className="college-loading-screen">
-                <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                    className="college-loading-spinner"
-                ></motion.div>
-            </div>
+            <>
+                <SEO title={seoTitle} description={seoDescription} canonical={seoCanonical} />
+                <div className="college-loading-screen">
+                    <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                        className="college-loading-spinner"
+                    ></motion.div>
+                </div>
+            </>
         );
     }
 
     if (!college) {
         return (
-            <div className="college-not-found">
-                <h2 className="college-not-found-text">College not found</h2>
-            </div>
+            <>
+                {/* College truly doesn't exist: tell Google not to index this URL
+                    instead of letting it inherit the homepage canonical. */}
+                <SEO title="College Not Found | College Forms" description="This college page could not be found." canonical={seoCanonical} noIndex={true} />
+                <div className="college-not-found">
+                    <h2 className="college-not-found-text">College not found</h2>
+                </div>
+            </>
         );
     }
 
@@ -266,6 +305,14 @@ const CollegeSinglePage = (props) => {
 
     return (
         <Fragment>
+            <SEO
+                title={seoTitle}
+                description={seoDescription}
+                canonical={seoCanonical}
+                ogImage={seoImage}
+                ogType="article"
+                structuredData={seoStructuredData}
+            />
             <Navbar hclass={'wpo-header-style-4'} />
             <motion.div
                 initial={{ opacity: 0 }}

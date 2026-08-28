@@ -112,7 +112,7 @@ export const useCollegeSEO = () => {
       "@type": "EducationalOrganization",
       "name": college.name,
       "description": college.description?.substring(0, 200) || `Complete information about ${college.name}`,
-      "url": `https://www.collegeforms.in/college/${college.slug}`,
+      "url": `https://www.collegeforms.in/college/${college.slug}/`,
       "logo": college.logo ? `https://www.collegeforms.in${college.logo}` : 'https://www.collegeforms.in/logo.png',
       "image": college.images?.[0] ? `https://www.collegeforms.in${college.images[0]}` : 'https://www.collegeforms.in/uploads/default-college.jpg',
       "address": {
@@ -172,7 +172,7 @@ export const useCollegeSEO = () => {
   return {
     title: getPageTitle(),
     description: getPageDescription(),
-    canonical: college ? `/college/${college.slug}` : null,
+    canonical: college ? `/college/${college.slug}/` : null,
     ogImage: college?.logo ? `https://www.collegeforms.in${college.logo}` : 'https://www.collegeforms.in/uploads/og-default.jpg',
     structuredData: getStructuredData(),
     loading,

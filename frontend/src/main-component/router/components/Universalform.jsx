@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Helmet } from "react-helmet";
 import "./Universalform.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/footer/Footer";
@@ -462,6 +463,7 @@ const UniversalForm = () => {
 
   return (
     <>
+      <Helmet><meta name="robots" content="noindex, follow" /><title>Application Form | College Forms</title></Helmet>
       <Navbar/>
       
       <div className="universal-form-wrapper">

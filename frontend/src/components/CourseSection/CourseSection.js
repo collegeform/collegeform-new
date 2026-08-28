@@ -136,7 +136,7 @@ const CourseSection = (props) => {
           {courses.length > 8 && (
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Link
-                to="/colleges"
+                to="/colleges/"
                 className="custom-tab more-courses"
                 onClick={ClickHandler}
               >
@@ -170,7 +170,7 @@ const CourseSection = (props) => {
             >
               <div className="college-card card border border-1 h-100 border-0 shadow-sm">
                 <div className="card-img-top position-relative overflow-hidden">
-                  <Link to={`/college/${college.slug}`}>
+                  <Link to={`/college/${college.slug}/`}>
                     <img
                       src={college.image || "https://via.placeholder.com/300x200"}
                       className="img-fluid w-100 h-100 object-cover"
@@ -185,7 +185,7 @@ const CourseSection = (props) => {
                 </div>
                 <div className="card-body d-flex flex-column">
                   <Link
-                    to={`/college/${college.slug}`}
+                    to={`/college/${college.slug}/`}
                     className="text-decoration-none text-dark"
                   >
                     <h5
@@ -212,7 +212,7 @@ const CourseSection = (props) => {
                     {college.description?.length > 150 && (
                       <Link
                         className="btn btn-link p-0 text-primary small"
-                        to={`/college/${college.slug}`}
+                        to={`/college/${college.slug}/`}
                       >
                         {expandedCards[college._id] ? "Read Less" : "Read More"}
                       </Link>
@@ -294,7 +294,7 @@ const CourseSection = (props) => {
     <div className="text-center mt-5">
       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
         <Link
-          to="/colleges"
+          to="/colleges/"
           className="btn btn-primary px-4 py-3 rounded-pill d-inline-flex align-items-center"
           onClick={ClickHandler}
           style={{

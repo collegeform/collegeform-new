@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet";
 import { useState, useEffect } from "react";
 import { 
   TextField, 
@@ -106,6 +107,7 @@ const ChangePassword = () => {
 
   return (
     <Container maxWidth="sm" className="password-container">
+      <Helmet><meta name="robots" content="noindex, follow" /><title>Change Password | College Forms</title></Helmet>
       <Paper elevation={6} className="password-paper" sx={{ 
         borderRadius: '16px',
         background: 'linear-gradient(145deg, #ffffff, #f0f0f0)'

@@ -1,4 +1,5 @@
 import React, { useEffect,useState } from "react";
+import { Helmet } from "react-helmet";
 import $ from "jquery";
 import axios from "axios";
 import "slick-carousel/slick/slick.css";
@@ -54,6 +55,13 @@ const API_URL = "https://www.collegeforms.in";
   }, []);
   return (
     <>
+      {/* This is a legacy/old homepage layout kept at /old. It duplicates the
+          real homepage content, so it must not be indexed — point everything
+          at the real homepage instead. */}
+      <Helmet>
+        <meta name="robots" content="noindex, follow" />
+        <link rel="canonical" href="https://www.collegeforms.in/" />
+      </Helmet>
 
 <Header/>
       <div>

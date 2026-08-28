@@ -30,6 +30,9 @@ const OverseasEducation = (props) => {
   const API_URL = "https://www.collegeforms.in";
   const navigate = useNavigate();
   const { category } = useParams();
+  // Clean, fixed canonical for this page: no query string (utm_*, etc.)
+  // and always a trailing slash, matching the rest of the site's URLs.
+  const canonicalUrl = `https://www.collegeforms.in/education/${category || 'overseas'}/`;
   const location = useLocation();
 
   // Get search query from URL
@@ -253,20 +256,20 @@ const OverseasEducation = (props) => {
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`https://www.collegeforms.in${window.location.pathname}${window.location.search}`} />
+        <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={seoConfig.ogTitle || seoConfig.title} />
         <meta property="og:description" content={seoConfig.ogDescription || seoConfig.description} />
         <meta property="og:image" content="https://www.collegeforms.in/images/education-options-og.jpg" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content={`https://www.collegeforms.in${window.location.pathname}${window.location.search}`} />
+        <meta name="twitter:url" content={canonicalUrl} />
         <meta name="twitter:title" content={seoConfig.ogTitle || seoConfig.title} />
         <meta name="twitter:description" content={seoConfig.ogDescription || seoConfig.description} />
         <meta name="twitter:image" content="https://www.collegeforms.in/images/education-options-twitter.jpg" />
         
         {/* Canonical URL */}
-        <link rel="canonical" href={`https://www.collegeforms.in${window.location.pathname}${window.location.search}`} />
+        <link rel="canonical" href={canonicalUrl} />
       </Helmet>
       
       <Navbar hclass={'wpo-header-style-4'}/>
@@ -422,7 +425,7 @@ const OverseasEducation = (props) => {
                       <div className="card-img-top position-relative overflow-hidden">
                         <Link 
                         
-                            to={`/college/${college.slug}`}>
+                            to={`/college/${college.slug}/`}>
                         <img 
                           src={college.image || "https://via.placeholder.com/300x200"} 
                           className="img-fluid w-100 h-100 object-cover" 
@@ -443,7 +446,7 @@ const OverseasEducation = (props) => {
 <Link  
 className="
 text-dark"
-                            to={`/college/${college.slug}`}>
+                            to={`/college/${college.slug}/`}>
 
 
                           {college.name}

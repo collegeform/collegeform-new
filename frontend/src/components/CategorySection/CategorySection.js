@@ -224,7 +224,7 @@ const CategorySection = (props) => {
                                         )}
 
                                         <Link
-                                            to={`/college/${logo.slug}`}
+                                            to={`/college/${logo.slug}/`}
                                             onClick={ClickHandler}
                                             style={{ textDecoration: 'none', color: 'inherit' }}
                                         >

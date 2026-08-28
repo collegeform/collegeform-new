@@ -129,7 +129,7 @@ const Colleges = () => {
         </div>
         <div className="row justify-content-center" >
     <div className="col-md-3 mb-5">
-    <Link to="/colleges" className="text-decoration-none"
+    <Link to="/colleges/" className="text-decoration-none"
           
          
             >

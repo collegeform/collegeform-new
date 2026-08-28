@@ -75,7 +75,7 @@ const CollegeCard = ({ college, onApplyClick, selectedCourse }) => {
           <span className="pb-0 fs-5 fw-bold">
             <i className="fas fa-map-marker-alt pe-2 text-primary"></i>
             <Link 
-              to={`/college/${college.slug}`} 
+              to={`/college/${college.slug}/`} 
               className="text-dark text-decoration-none"
             >
               {college.name}
@@ -93,7 +93,7 @@ const CollegeCard = ({ college, onApplyClick, selectedCourse }) => {
 
         <div className="row p-0">
           <div className="col-md-4">
-            <Link to={`/college/${college.slug}`}>
+            <Link to={`/college/${college.slug}/`}>
               <img
                 alt={`Image of ${college.name}`}
                 src={college.image}

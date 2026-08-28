@@ -3,12 +3,16 @@ import './Terms.css';
 import Footer from '../../../components/footer/Footer';
 import Navbar from '../../../components/Navbar/Navbar';
 import PersonalisedSection from '../../../components/PersonalisedSection/PersonalisedSection';
+import SEO from './SEO';
 
 const Terms = () => {
   return (
     <>
-    
-    
+    <SEO
+      title="Terms & Conditions - College Forms | Platform Usage Terms"
+      description="Read College Forms terms and conditions for using our platform, services, and understanding your rights and responsibilities during college admissions."
+      canonical="/terms/"
+    />
     <Navbar/>
     
         <div className="clg-terms-container">

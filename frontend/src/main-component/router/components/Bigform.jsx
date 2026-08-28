@@ -1,4 +1,5 @@
 import React from "react";
+import { Helmet } from "react-helmet";
 import StepForm from "./StepForm";
 import { Divider, useMediaQuery } from "@mui/material";
 import { Link } from "react-router";
@@ -17,6 +18,9 @@ const Bigform = () => {
         paddingTop: isMobile ? "30px" : "0",
       }}
     >
+      {/* This is a transactional application-form step, not unique
+          landing-page content, so it shouldn't be indexed on its own. */}
+      <Helmet><meta name="robots" content="noindex, follow" /><title>Apply Now | College Forms</title></Helmet>
       {/* Back Button */}
       <Link 
         to="/" 

@@ -1,4 +1,5 @@
 import React, { useState, useContext, useEffect } from 'react';
+import { Helmet } from 'react-helmet';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthContext from '../context/AuthContext';
 import axios from 'axios';
@@ -182,6 +183,7 @@ const MyAccount = () => {
   if (!user) {
     return (
       <div className="container mt-4">
+        <Helmet><meta name="robots" content="noindex, follow" /><title>My Account | College Forms</title></Helmet>
         <div className="alert alert-warning">
           Please log in to view your account.
         </div>
@@ -405,6 +407,7 @@ const MyAccount = () => {
   
   return (
     <>
+      <Helmet><meta name="robots" content="noindex, follow" /><title>My Account | College Forms</title></Helmet>
       <Navbar />
       <div className="account-dashboard">
         <div className="dashboard-container">

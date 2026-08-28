@@ -413,7 +413,13 @@ const BlogDetails = () => {
   const metaImage = blog?.image 
     ? (blog.image.startsWith('http') ? blog.image : `${API_URL}${blog.image}`)
     : `${API_URL}/default-blog-image.jpg`;
-  const canonicalUrl = window.location.href;
+  // Was: `window.location.href`, which echoes back whatever the browser bar
+  // shows (http vs https, with/without www, query strings like ?utm_source=...,
+  // missing trailing slash). That made every blog post declare a different
+  // "canonical" URL depending on how the visitor arrived, which is exactly
+  // what causes Google to see duplicate/conflicting canonicals for the same
+  // page. Canonical must always be one fixed, clean URL per page.
+  const canonicalUrl = `https://www.collegeforms.in/blogs/${slug}/`;
 
   // Hide SSR content when React component mounts
   useEffect(() => {
@@ -801,7 +807,7 @@ const BlogDetails = () => {
                         }
                       }
                     }}
-                    onClick={() => navigate(`/blogs/${relatedBlog.slug}`)}
+                    onClick={() => navigate(`/blogs/${relatedBlog.slug}/`)}
                   >
                     <Box sx={{ 
                       overflow: 'hidden',

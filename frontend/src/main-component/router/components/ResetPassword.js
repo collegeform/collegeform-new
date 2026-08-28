@@ -1,5 +1,6 @@
 // components/ResetPassword.js
 import React, { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -61,6 +62,7 @@ const ResetPassword = () => {
   if (!tokenChecked) {
     return (
       <Container maxWidth="sm" sx={{ mt: 4, textAlign: 'center' }}>
+        <Helmet><meta name="robots" content="noindex, follow" /><title>Reset Password | College Forms</title></Helmet>
         <CircularProgress />
         <Typography variant="body1" sx={{ mt: 2 }}>
           Verifying reset link...
@@ -72,6 +74,7 @@ const ResetPassword = () => {
   if (!tokenValid) {
     return (
       <Container maxWidth="sm" sx={{ mt: 4 }}>
+        <Helmet><meta name="robots" content="noindex, follow" /><title>Reset Password | College Forms</title></Helmet>
         <Paper elevation={3} sx={{ p: 4, textAlign: 'center' }}>
           <Typography variant="h5" color="error" gutterBottom>
             Invalid or Expired Link
@@ -93,6 +96,7 @@ const ResetPassword = () => {
 
   return (
     <Container maxWidth="sm" sx={{ mt: 4 }}>
+      <Helmet><meta name="robots" content="noindex, follow" /><title>Reset Password | College Forms</title></Helmet>
       <Paper elevation={3} sx={{ p: 4 }}>
         <Typography variant="h4" gutterBottom align="center">
           Set New Password

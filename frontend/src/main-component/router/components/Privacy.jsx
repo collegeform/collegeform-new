@@ -3,10 +3,16 @@ import './Privacy.css';
 import Navbar from '../../../components/Navbar/Navbar';
 import Footer from '../../../components/footer/Footer';
 import PersonalisedSection from '../../../components/PersonalisedSection/PersonalisedSection';
+import SEO from './SEO';
 
 const Privacy = () => {
   return (
     <>
+      <SEO
+        title="Privacy Policy - College Forms | Your Data Protection"
+        description="Read College Forms privacy policy to understand how we protect your personal information and ensure data security during the college admission process."
+        canonical="/privacy/"
+      />
       <Navbar/>
       
       <div className="clg-privacy-container ">

@@ -3,6 +3,7 @@ import axios from 'axios';
 import './ContactUs.css';
 import Navbar from '../../../components/Navbar/Navbar';
 import Footer from '../../../components/footer/Footer';
+import SEO from './SEO';
 
 const ContactUs = () => {
 
@@ -53,6 +54,11 @@ const ContactUs = () => {
 
   return (
     <>
+    <SEO
+      title="Contact College Forms - Get Admission Help & Support | College Forms"
+      description="Get in touch with College Forms for admission guidance, application help, scholarship information, and college selection support. Our experts are here to help you."
+      canonical="/contactus/"
+    />
     <Navbar/>
     <section id="contact" className="contact-section">
       <div className="container">

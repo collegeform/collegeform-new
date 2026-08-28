@@ -104,8 +104,8 @@ const BlogList = (props) => {
                     </ul>
                   </div>
                   <div className="entry-details">
-                    <h6><Link className='text-dark' onClick={ClickHandler} to={`/blogs/${blog.slug}`}>{blog.title}</Link></h6>
-                    <Link onClick={ClickHandler} to={`/blogs/${blog.slug}`} className="read-more">READ MORE...</Link>
+                    <h6><Link className='text-dark' onClick={ClickHandler} to={`/blogs/${blog.slug}/`}>{blog.title}</Link></h6>
+                    <Link onClick={ClickHandler} to={`/blogs/${blog.slug}/`} className="read-more">READ MORE...</Link>
                   </div>
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import SEO from './SEO';
 import {
   Container,
   Typography,
@@ -171,6 +172,11 @@ const CompetitiveExams = () => {
   if (loading) {
     return (
       <>
+        <SEO
+          title="Competitive Exams for College Admissions - JEE, NEET, CAT | College Forms"
+          description="Prepare for competitive exams like JEE, NEET, CAT, CLAT, and more. Get exam patterns, syllabus, preparation tips, and college admission guidance based on exam scores."
+          canonical="/CompetitiveExams/"
+        />
         <Navbar/>
         <BannerRow category={'CompetitiveExams'} />    
         <Container maxWidth="lg" sx={{ py: 4 }}>
@@ -185,6 +191,11 @@ const CompetitiveExams = () => {
 
   return (
     <>
+      <SEO
+        title="Competitive Exams for College Admissions - JEE, NEET, CAT | College Forms"
+        description="Prepare for competitive exams like JEE, NEET, CAT, CLAT, and more. Get exam patterns, syllabus, preparation tips, and college admission guidance based on exam scores."
+        canonical="/CompetitiveExams/"
+      />
       <Navbar/>
       <BannerRow category={'CompetitiveExams'} />    
 

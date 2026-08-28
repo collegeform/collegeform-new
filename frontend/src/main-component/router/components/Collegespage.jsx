@@ -27,7 +27,6 @@ import "./filters.css";
 import { Helmet } from "react-helmet";
 import BannerRow from "./SimpleBannerRow";
 import SEO from "./SEO";
-import { useCollegeSEO } from "./hooks/useCollegeSEO";
 const Collegespage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCollege, setSelectedCollege] = useState(null);
@@ -44,15 +43,22 @@ const Collegespage = () => {
     levels: [],
   });
    const { slug } = useParams();
-  const { 
-    title, 
-    description, 
-    canonical, 
-    ogImage, 
-    structuredData, 
-    error,
-    college 
-  } = useCollegeSEO();
+  // NOTE: This is the /colleges LISTING page, not a single college page.
+  // It was previously using useCollegeSEO() (built for /college/:slug detail
+  // pages) which needs a `slug` route param that doesn't exist here, so it
+  // always fell back to generic/empty meta tags. Using fixed listing-page
+  // SEO values instead, matching what the backend already serves for this URL.
+  const title = "Best Colleges in India - Top Engineering, Medical, Management Colleges | College Forms";
+  const description = "Find and compare the best colleges in India. Explore top engineering, medical, management, arts colleges with fee structure, placement records, admission process, and exclusive discounts.";
+  const canonical = "/colleges/";
+  const ogImage = undefined;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Best Colleges in India",
+    "description": description,
+    "url": "https://www.collegeforms.in/colleges/"
+  };
 
   const [filterOptions, setFilterOptions] = useState({
     courses: [],
@@ -647,7 +653,7 @@ const Collegespage = () => {
               <Link color="inherit" href="/">
                 Home
               </Link>
-              <Link color="inherit" href="/colleges">
+              <Link color="inherit" href="/colleges/">
                 Colleges
               </Link>
               {city && city !== "all" && (

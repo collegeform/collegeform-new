@@ -8,6 +8,7 @@ import TestInProgress from './TestInProgress';
 import TestResults from './TestResults';
 import Navbar from '../../../../components/Navbar/Navbar';
 import Footer from '../../../../components/footer/Footer';
+import SEO from '../SEO';
 
 const StudentTests = () => {
   const [tests, setTests] = useState([]);
@@ -112,6 +113,11 @@ const StudentTests = () => {
 
   return (
     <>
+    <SEO
+      title="Online Tests & Practice Papers for College Admissions | College Forms"
+      description="Take free online tests and practice papers for college entrance exams. Get instant results, performance analysis, and personalized preparation guidance."
+      canonical="/students/tests/"
+    />
     <Navbar/>
       <Box sx={{ 
         minHeight: '100vh',

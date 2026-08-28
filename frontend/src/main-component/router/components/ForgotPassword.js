@@ -1,5 +1,6 @@
 // components/ForgotPassword.js
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet';
 import { useAuth } from '../context/AuthContext';
 import { 
   Container, 
@@ -31,6 +32,7 @@ const ForgotPassword = () => {
   if (submitted) {
     return (
       <Container maxWidth="sm" sx={{ mt: 4 }}>
+        <Helmet><meta name="robots" content="noindex, follow" /><title>Forgot Password | College Forms</title></Helmet>
         <Paper elevation={3} sx={{ p: 4, textAlign: 'center' }}>
           <Typography variant="h5" gutterBottom color="primary">
             Check Your Email
@@ -61,6 +63,7 @@ const ForgotPassword = () => {
 
   return (
     <Container maxWidth="sm" sx={{ mt: 4 }}>
+      <Helmet><meta name="robots" content="noindex, follow" /><title>Forgot Password | College Forms</title></Helmet>
       <Paper elevation={3} sx={{ p: 4 }}>
         <Typography variant="h4" gutterBottom align="center">
           Reset Password

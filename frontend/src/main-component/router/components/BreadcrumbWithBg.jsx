@@ -21,7 +21,7 @@ const BreadcrumbWithBg = ({ title, backgroundImage }) => {
           <span className="mx-2 text-gray-400">/</span>
           {city ? (
             <>
-              <Link to="/colleges" className="text-white">
+              <Link to="/colleges/" className="text-white">
                 Colleges
               </Link>
               <span className="mx-2 ">/</span>

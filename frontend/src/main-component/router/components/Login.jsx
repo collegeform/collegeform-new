@@ -1,5 +1,6 @@
 // components/Login.js
 import React, { useState, useContext } from 'react';
+import { Helmet } from 'react-helmet';
 import './Signup.css';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import AuthContext from '../context/AuthContext';
@@ -131,6 +132,7 @@ const Login = () => {
 
   return (
     <div className="containerss">
+      <Helmet><meta name="robots" content="noindex, follow" /><title>Login | College Forms</title></Helmet>
       <div className="signup-form text-start">
         <Link to={'/'} className="img-div">
           <img src="/img/college-logo-2.png" width={"200px"} alt="College Logo" />

@@ -335,7 +335,7 @@ const Header = (props) => {
                     </li>
 
                     <li className="menu-item-has-children">
-                      <Link to="/colleges">Colleges</Link>
+                      <Link to="/colleges/">Colleges</Link>
                       <ul className="sub-menu">
                         <li>
                           <Link to="/colleges/?course=&specialization=&currentCity=&preferredCity=&exam=&level=UG&mode=&fees=&payment=">
@@ -348,7 +348,7 @@ const Header = (props) => {
                           </Link>
                         </li>
                         <li>
-                          <Link to="/education/vocational-institutes">
+                          <Link to="/education/vocational-institutes/">
                             Diploma Colleges
                           </Link>
                         </li>
@@ -357,16 +357,16 @@ const Header = (props) => {
                  
                 <li>
 
-      <Link className="signup-button-primary" to="/education/Top-B-Schools">
+      <Link className="signup-button-primary" to="/education/Top-B-Schools/">
                         <Typography className="text-light" variant="button">Top B Schools</Typography>
                       </Link>
 </li>
                     {/* <li>
-                      <Link to="/studyabroad">Study Abroad</Link>
+                      <Link to="/studyabroad/">Study Abroad</Link>
                     </li> */}
 
                        {/* <li>
-                      <Link to="/students/tests">Test Series</Link>
+                      <Link to="/students/tests/">Test Series</Link>
                     </li> */}
                   </ul>
                 </div>

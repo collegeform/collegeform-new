@@ -253,20 +253,20 @@ const Privacypage = (props) => {
                 
                 {/* Open Graph / Facebook */}
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.collegeforms.in/studyabroad" />
+                <meta property="og:url" content="https://www.collegeforms.in/studyabroad/" />
                 <meta property="og:title" content="Study Abroad Programs – Scholarships & Admissions | CollegeForms" />
                 <meta property="og:description" content="Explore international colleges with tuition scholarships. Get expert guidance for MBA abroad, IELTS, SAT, GRE/GMAT exams at CollegeForms.in" />
                 <meta property="og:image" content="https://www.collegeforms.in/images/study-abroad-og.jpg" />
                 
                 {/* Twitter */}
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:url" content="https://www.collegeforms.in/studyabroad" />
+                <meta name="twitter:url" content="https://www.collegeforms.in/studyabroad/" />
                 <meta name="twitter:title" content="Study Abroad Programs – Scholarships & Admissions | CollegeForms" />
                 <meta name="twitter:description" content="Get admission help for top global colleges with scholarship opportunities. Expert guidance for MBA abroad, IELTS, SAT, GRE/GMAT exams." />
                 <meta name="twitter:image" content="https://www.collegeforms.in/images/study-abroad-twitter.jpg" />
                 
                 {/* Canonical URL */}
-                <link rel="canonical" href="https://www.collegeforms.in/studyabroad" />
+                <link rel="canonical" href="https://www.collegeforms.in/studyabroad/" />
             </Helmet>
             
             <Navbar />

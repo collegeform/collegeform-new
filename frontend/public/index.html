@@ -21,7 +21,15 @@
     <meta name="twitter:description" content="Get expert college admission help, scholarships and discounts on forms at CollegeForms.in" />
     <meta name="twitter:image" content="%PUBLIC_URL%/favicon.png" />
 
-    <link rel="canonical" href="https://www.collegeforms.in/" />
+    <!--
+      NOTE: No static <link rel="canonical"> here on purpose. Every route sets
+      its own canonical dynamically via the <SEO>/<Helmet> components in
+      React (see src/main-component/router/components/SEO.js). A single
+      hardcoded canonical here (always pointing at the homepage) would apply
+      to every page before React runs and can conflict with the per-page
+      value Google reads after rendering — which is exactly what was causing
+      pages to look like duplicates of the homepage.
+    -->
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 

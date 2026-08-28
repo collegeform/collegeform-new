@@ -239,7 +239,7 @@ const HomeBlogs = () => {
                           }) : 'No date'}
                         </Typography>
                         
-                        <Link to={`/blogs/${blog?.slug}`} style={{ textDecoration: 'none' }}>
+                        <Link to={`/blogs/${blog?.slug}/`} style={{ textDecoration: 'none' }}>
                           <ReadMoreButton endIcon={<ArrowRightAlt />}>
                             Read More
                           </ReadMoreButton>
@@ -253,7 +253,7 @@ const HomeBlogs = () => {
             
             {publishedBlogs.length > 3 && (
               <Box sx={{ textAlign: 'center', mt: 6 }}>
-                <Link to="/blogs" style={{ textDecoration: 'none' }}>
+                <Link to="/blogs/" style={{ textDecoration: 'none' }}>
                   <Button 
                     variant="contained" 
                     size="large"

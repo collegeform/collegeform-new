@@ -26,7 +26,7 @@ const Applycompo = () => {
 
 
 <div className="row  justify-content-center ">
-<Link to="/colleges" className='col' >
+<Link to="/colleges/" className='col' >
             <button
               type="button"
               className="college-application-hero__cta-button college-application-hero__cta-button--animated   "

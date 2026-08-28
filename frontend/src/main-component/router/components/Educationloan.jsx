@@ -10,6 +10,7 @@ import Navbar from '../../../components/Navbar/Navbar';
 import Footer from '../../../components/footer/Footer';
 import PersonalisedSection from '../../../components/PersonalisedSection/PersonalisedSection';
 import BannerRow from './SimpleBannerRow';
+import SEO from './SEO';
 
 const Educationloan = () => {
 
@@ -18,6 +19,11 @@ const Educationloan = () => {
 
   return (
     <>
+    <SEO
+      title="Education Loan for College Studies - Complete Guide | College Forms"
+      description="Get complete information about education loans for college studies. Compare interest rates, eligibility criteria, documents required, and apply for education loan with expert guidance."
+      canonical="/education/education-loan/"
+    />
     <Navbar/>
       <BannerRow category={category} />
       

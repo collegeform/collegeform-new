@@ -15,7 +15,7 @@ const OrderRecivedSec = ({cartList}) => {
                 <div className="row">
                     <div className="order-top">
                         <h2>Thank You For Your Order! <span>your order has been recived</span></h2>
-                        <Link to='/home' className="theme-btn">Back Home</Link>
+                        <Link to='/' className="theme-btn">Back Home</Link>
                     </div>
                     <Grid className="cartStatus">
                             <Grid container spacing={3}>

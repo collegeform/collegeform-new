@@ -9,6 +9,7 @@ import Navbar from '../../../components/Navbar/Navbar';
 import Footer from '../../../components/footer/Footer';
 import PersonalisedSection from '../../../components/PersonalisedSection/PersonalisedSection';
 import BannerRow from './SimpleBannerRow';
+import SEO from './SEO';
 
 const Accommodation = () => {
 
@@ -17,6 +18,11 @@ const Accommodation = () => {
 
   return (
     <>
+      <SEO
+        title="College Accommodation & Hostel Facilities | College Forms"
+        description="Find college accommodation, hostel facilities, PG options near colleges. Get information on room types, fees, facilities, and book your stay with verified accommodation partners."
+        canonical="/education/accommodation/"
+      />
       <Navbar/>
 
 <BannerRow category={category} />

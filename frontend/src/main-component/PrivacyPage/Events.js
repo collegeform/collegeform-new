@@ -9,7 +9,11 @@ const Events = (props) => {
 
     return (
         <div>
-         
+            <Helmet>
+                <title>College Admission Events & Webinars | College Forms</title>
+                <meta name="description" content="Join free college admission events, webinars, and counseling sessions. Meet admission experts, get application guidance, and discover scholarship opportunities." />
+                <link rel="canonical" href="https://www.collegeforms.in/events/" />
+            </Helmet>
             <Navbar />
             <PageTitle pageTitle={'Educational Events'} pagesub={'Educational Events'} />
             <section className="wpo-terms-section section-padding">

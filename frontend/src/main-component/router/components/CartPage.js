@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Helmet } from "react-helmet";
 import { useNavigate, Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import "./CartPage.css";
@@ -91,6 +92,7 @@ const CartPage = () => {
   if (loading) {
     return (
       <div className="cart-loading">
+        <Helmet><meta name="robots" content="noindex, follow" /><title>Your Cart | College Forms</title></Helmet>
         <div className="spinner"></div>
         <p>Loading your cart...</p>
       </div>
@@ -100,6 +102,7 @@ const CartPage = () => {
   if (cartCount === 0) {
     return (
       <div className="cart-empty">
+        <Helmet><meta name="robots" content="noindex, follow" /><title>Your Cart | College Forms</title></Helmet>
         <div className="empty-icon">🛒</div>
         <h2>Your cart is empty</h2>
         <p>Add courses to get started</p>
@@ -112,6 +115,7 @@ const CartPage = () => {
 
   return (
     <>
+          <Helmet><meta name="robots" content="noindex, follow" /><title>Your Cart | College Forms</title></Helmet>
           <Navbar/>
 
     <div className="cart-page">
@@ -153,7 +157,7 @@ const CartPage = () => {
                   ×
                 </button>
                 <Link 
-                  to={`/college/${item.slug}`}
+                  to={`/college/${item.slug}/`}
                   className="btn-view"
                 >
                   View Details
