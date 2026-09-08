@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Divider, List, ListItem, ListItemText, ListItemIcon, Typography } from "@mui/material";
-import { FaTachometerAlt, FaUsers, FaCog, FaChartBar, FaSignOutAlt, FaHandshake, FaPhoneAlt } from "react-icons/fa"; // Importing icons from React Icons
+import { FaTachometerAlt, FaUsers, FaCog, FaChartBar, FaSignOutAlt, FaHandshake, FaPhoneAlt, FaFire } from "react-icons/fa"; // Importing icons from React Icons
 import { Link, useLocation } from "react-router-dom";
 import LogoutButton from "./LogoutButton";
 
@@ -37,6 +37,7 @@ const menuItems = [
   // Coaching Partner CRM
   { text: "Coaching Partners", icon: <FaHandshake />, path: "/admin/coaching-centers", section: "coaching-crm" },
   { text: "Partner Students (Telecalling)", icon: <FaPhoneAlt />, path: "/admin/coaching-leads", section: "coaching-crm" },
+  { text: "Lead Scoring", icon: <FaFire />, path: "/admin/lead-scores", section: "coaching-crm" },
 ];
 
 const AdminSidebar = () => {

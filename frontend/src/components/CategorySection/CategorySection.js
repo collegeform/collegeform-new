@@ -74,7 +74,7 @@ const SERVICE_PACKAGES = [
     },
     {
         id: "placement-assistance",
-        title: "Placement Assistant",
+        title: "Placement Assistance",
         desc: "Resume, interview prep & placement support to land your first job faster.",
         Icon: FaBriefcase,
         gradient: "linear-gradient(135deg, #15A280, #4CE0B3)",

@@ -39,6 +39,7 @@ import examEnquiryRoutes from "./routes/examenquiry.js";
 import bannerEnquiryRoutes from './routes/bannerEnquiries.js';
 import coachingAuthRoutes from './routes/coachingAuthRoutes.js';
 import coachingLeadRoutes from './routes/coachingLeadRoutes.js';
+import leadScoringRoutes from './routes/leadScoringRoutes.js';
 import adminCoachingRoutes from './routes/adminCoachingRoutes.js';
 
 import { startCleanupService } from './services/cleanupService.js';
@@ -195,6 +196,7 @@ app.use('/api', examEnquiryRoutes);
 app.use('/api/banner-enquiries', bannerEnquiryRoutes);
 app.use('/api/coaching', coachingAuthRoutes);
 app.use('/api/coaching', coachingLeadRoutes);
+app.use('/api/leads', leadScoringRoutes);
 app.use('/api/admin', adminCoachingRoutes);
 
 // 9. ✅ React build — Normal users ke liye (bots yahan tak nahi aate)

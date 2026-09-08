@@ -47,7 +47,7 @@ const CoachingLogin = () => {
   return (
     <div className="auth-container">
       <div className="auth-box">
-        <h2 className="auth-heading">Coaching Partner Login</h2>
+        <h2 className="auth-heading">Channel Partner Login</h2>
         <p style={{ textAlign: "center", color: "#666", marginTop: "-10px", marginBottom: "20px" }}>
           College Forms CRM
         </p>

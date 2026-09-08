@@ -73,6 +73,7 @@ import ExamEnquiries from './admin/ExamEnquiries.jsx';
 // Coaching Center CRM - admin side
 import AdminCoachingCenters from './admin/AdminCoachingCenters.jsx';
 import AdminCoachingLeads from './admin/AdminCoachingLeads.jsx';
+import AdminLeadScores from './admin/AdminLeadScores.jsx';
 
 // Coaching Center CRM - partner-facing portal (separate login, /partner/*)
 import CoachingLogin from '../coaching-portal/CoachingLogin.jsx';
@@ -133,6 +134,7 @@ const AllRoute = () => {
                       {/* Coaching Center CRM */}
                       <Route path="coaching-centers" element={<AdminCoachingCenters />} />
                       <Route path="coaching-leads" element={<AdminCoachingLeads />} />
+                      <Route path="lead-scores" element={<AdminLeadScores />} />
                     </Routes>
                   </AdminLayout>
                 </AdminProtected>
@@ -183,7 +185,7 @@ const AllRoute = () => {
             <Route path="/offer" element={<OffersPage />} />
             <Route path="/user/login" element={<Login />} />
             <Route path="/step" element={<Bigform />} />
-            <Route path="/FAQ" element={<FAQ />} />
+            <Route path="/faq" element={<FAQ />} />
             <Route path="/change-password" element={<ChangePassword />} />
             <Route path="/education/:category" element={<OverseasEducation />} />
             <Route path="/college/:id?" element={<TeamSinglePage />} />
