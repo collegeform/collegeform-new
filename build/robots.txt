@@ -1,0 +1,35 @@
+
+router.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send(`# Robots.txt for College Forms
+User-agent: *
+Allow: /
+Allow: /api/colleges/
+Allow: /api/
+
+Allow: /uploads/
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /api/admin/
+Disallow: /api/private/
+
+# Allow Google Analytics and Ads
+User-agent: Googlebot
+Allow: /api/colleges/
+Allow: /static/
+Allow: /uploads/
+Allow: /api/
+
+
+User-agent: AdsBot-Google
+Allow: /
+Allow: /api/
+
+
+# Sitemaps
+Sitemap: https://www.collegeforms.in/sitemap.xml
+
+# Host
+Host: https://www.collegeforms.in`);
+});
