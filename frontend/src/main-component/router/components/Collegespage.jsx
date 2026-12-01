@@ -73,9 +73,50 @@ const Collegespage = () => {
   });
   const [cartItems, setCartItems] = useState([]);
 
+  // AI Recommendations rail — only for logged-in students, only fetched
+  // once, and it fails silently: if the recommendation API errors out for
+  // any reason, this section just doesn't render. It should never be able
+  // to break the rest of the listing page.
+  const [recommendedColleges, setRecommendedColleges] = useState([]);
+  const [loadingRecommendations, setLoadingRecommendations] = useState(false);
+
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const API_URL = "https://www.collegeforms.in";  
+
+  // Fetch AI recommendations once, on mount, only if the student is logged in.
+  useEffect(() => {
+    const fetchRecommendations = async () => {
+      const userToken = localStorage.getItem("userToken");
+      const userInfoRaw = localStorage.getItem("userInfo");
+      if (!userToken || !userInfoRaw) return;
+
+      let userId;
+      try {
+        // userInfo stores the field as "id", not "_id" — confirmed via
+        // console: {"id":"...", "name":"...", ...}. Falling back to _id too
+        // just in case a different login flow ever stores it that way.
+        const parsedUser = JSON.parse(userInfoRaw);
+        userId = parsedUser?.id || parsedUser?._id;
+      } catch (e) {
+        return;
+      }
+      if (!userId) return;
+
+      setLoadingRecommendations(true);
+      try {
+        const response = await axios.get(`${API_URL}/api/recommendations/${userId}?limit=4`);
+        setRecommendedColleges(response.data.recommendations || []);
+      } catch (error) {
+        // Silent failure by design — recommendations are a bonus, not a
+        // requirement, and should never surface an error to the student.
+        console.error("Could not load recommendations:", error.message);
+      } finally {
+        setLoadingRecommendations(false);
+      }
+    };
+    fetchRecommendations();
+  }, []);
 
   const { city, collegeType } = useParams();
   const location = useLocation();
@@ -632,6 +673,14 @@ const Collegespage = () => {
     return count;
   };
 
+  // Recommendation API returns lightweight summaries (name/slug/score), not
+  // full college documents — CollegeCard needs the full object (image,
+  // courses, fees) to render correctly, so match each recommendation back
+  // to the full college record we already have loaded in `colleges`.
+  const recommendedFullColleges = recommendedColleges
+    .map((rec) => colleges.find((c) => c._id === rec.collegeId))
+    .filter(Boolean);
+
   return (
     <>
          <SEO
@@ -648,6 +697,29 @@ const Collegespage = () => {
       <BannerRow category={'Default'} />
       <div className="colleges-page">
         <div className="container">
+          {/* AI Recommended For You — only when logged in, has results, and
+              the student isn't already deep in a filtered search (keeps the
+              page from feeling cluttered while they're actively narrowing down). */}
+          {recommendedFullColleges.length > 0 && getActiveFiltersCount() === 0 && !searchTerm && (
+            <div className="mb-4" style={{ background: '#F7F8FA', border: '1px solid #E5E7EB', borderRadius: '12px', padding: '20px' }}>
+              <h6 style={{ color: '#0B5FBA', fontWeight: 700, marginBottom: '4px' }}>
+                ⭐ Recommended For You
+              </h6>
+              <p style={{ color: '#6B7280', fontSize: '13px', marginBottom: '16px' }}>
+                Based on your searches and profile
+              </p>
+              {recommendedFullColleges.map((college) => (
+                <CollegeCard
+                  key={`rec-${college._id}`}
+                  college={college}
+                  onApplyClick={handleApplyNowClick}
+                  onAddToCart={(courseName) => handleAddToCart(college, courseName)}
+                  selectedCourse={filters.courses}
+                />
+              ))}
+            </div>
+          )}
+
           <div className="breadcrumb-section mb-4">
             <Breadcrumbs aria-label="breadcrumb" className="py-3">
               <Link color="inherit" href="/">
@@ -667,13 +739,13 @@ const Collegespage = () => {
                 </Typography>
               )}
             </Breadcrumbs>
-            <Typography variant="h5" component="h1" className="mb-2">
+            <Typography variant="h5" component="h1" className="mb-2" sx={{ color: '#1A1D29', fontWeight: 700 }}>
               {collegeType ? `${collegeType.toUpperCase()} Colleges` : "All Colleges"}
               {city && city !== "all" && ` in ${city.charAt(0).toUpperCase() + city.slice(1)}`}
               {(currentCityFilter || preferredCityFilter) && ` near ${currentCityFilter || preferredCityFilter}`}
               {levelFilter && ` (${levelFilter.toUpperCase()})`}
             </Typography>
-            <Typography variant="subtitle1" color="textSecondary">
+            <Typography variant="subtitle1" sx={{ color: '#6B7280' }}>
               List of Top Colleges based on 2024 Ranking
             </Typography>
           </div>
@@ -684,7 +756,7 @@ const Collegespage = () => {
                 <Accordion 
                   className="d-none"
                   defaultExpanded={!isMobile}
-                  sx={{ mb: 2, borderRadius: 3, boxShadow: 3 }}
+                  sx={{ mb: 2, borderRadius: '10px', border: '1px solid #E5E7EB', boxShadow: 'none', '&:before': { display: 'none' } }}
                 >
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <div className="d-flex justify-content-between w-100">
@@ -727,7 +799,7 @@ const Collegespage = () => {
 
                 <Accordion 
                   defaultExpanded={!isMobile}
-                  sx={{ mb: 2, borderRadius: 3, boxShadow: 3 }}
+                  sx={{ mb: 2, borderRadius: '10px', border: '1px solid #E5E7EB', boxShadow: 'none', '&:before': { display: 'none' } }}
                 >
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <div className="d-flex justify-content-between w-100">
@@ -758,7 +830,7 @@ const Collegespage = () => {
 
                 <Accordion 
                   defaultExpanded={!isMobile}
-                  sx={{ mb: 2, borderRadius: 3, boxShadow: 3 }}
+                  sx={{ mb: 2, borderRadius: '10px', border: '1px solid #E5E7EB', boxShadow: 'none', '&:before': { display: 'none' } }}
                 >
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <div className="d-flex justify-content-between w-100">
@@ -789,7 +861,7 @@ const Collegespage = () => {
 
                 <Accordion 
                   defaultExpanded={!isMobile}
-                  sx={{ mb: 2, borderRadius: 3, boxShadow: 3 }}
+                  sx={{ mb: 2, borderRadius: '10px', border: '1px solid #E5E7EB', boxShadow: 'none', '&:before': { display: 'none' } }}
                 >
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <div className="d-flex justify-content-between w-100">
@@ -820,7 +892,7 @@ const Collegespage = () => {
 
                 <Accordion 
                   defaultExpanded={!isMobile}
-                  sx={{ mb: 2, borderRadius: 3, boxShadow: 3 }}
+                  sx={{ mb: 2, borderRadius: '10px', border: '1px solid #E5E7EB', boxShadow: 'none', '&:before': { display: 'none' } }}
                 >
                   <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <h6 className="mt-3">Fees Range (in Lakhs)</h6>
@@ -839,7 +911,7 @@ const Collegespage = () => {
                           { value: minMaxRange[1], label: formatPrice(minMaxRange[1]) }
                         ]}
                         sx={{
-                          color: '#1976d2',
+                          color: '#0B5FBA',
                           height: 8,
                           '& .MuiSlider-thumb': {
                             height: 24,
@@ -848,7 +920,7 @@ const Collegespage = () => {
                             border: '2px solid currentColor',
                           },
                           '& .MuiSlider-valueLabel': {
-                            backgroundColor: '#1976d2',
+                            backgroundColor: '#0B5FBA',
                             borderRadius: '4px',
                             '&:before': {
                               display: 'none',
@@ -895,7 +967,7 @@ const Collegespage = () => {
                             key={`course-${filters.courses}`}
                             label={filters.courses}
                             onDelete={() => removeFilter("courses", filters.courses)}
-                            color="primary"
+                            sx={{ backgroundColor: '#0B5FBA', color: '#fff' }}
                             size="small"
                             className="me-2 mb-2"
                           />
@@ -905,7 +977,7 @@ const Collegespage = () => {
                             key={`level-${level}`}
                             label={level}
                             onDelete={() => removeFilter("levels", level)}
-                            color="primary"
+                            sx={{ backgroundColor: '#0B5FBA', color: '#fff' }}
                             size="small"
                             className="me-2 mb-2"
                           />
@@ -915,7 +987,7 @@ const Collegespage = () => {
                             key={`location-${location}`}
                             label={location}
                             onDelete={() => removeFilter("locations", location)}
-                            color="primary"
+                            sx={{ backgroundColor: '#0B5FBA', color: '#fff' }}
                             size="small"
                             className="me-2 mb-2"
                           />
@@ -925,7 +997,7 @@ const Collegespage = () => {
                             key={`spec-${spec}`}
                             label={spec}
                             onDelete={() => removeFilter("specialization", spec)}
-                            color="primary"
+                            sx={{ backgroundColor: '#0B5FBA', color: '#fff' }}
                             size="small"
                             className="me-2 mb-2"
                           />
@@ -934,7 +1006,7 @@ const Collegespage = () => {
                           <Chip
                             label={`Price: ${formatPrice(priceRange[0])} - ${formatPrice(priceRange[1])}`}
                             onDelete={() => setPriceRange([0, 40])}
-                            color="primary"
+                            sx={{ backgroundColor: '#0B5FBA', color: '#fff' }}
                             size="small"
                             className="me-2 mb-2"
                           />
@@ -1000,13 +1072,16 @@ const Collegespage = () => {
                               fullWidth
                               onClick={loadMoreColleges}
                               sx={{
-                                backgroundColor: '#1976d2',
+                                backgroundColor: '#0B5FBA',
+                                borderRadius: '8px',
+                                textTransform: 'none',
+                                fontWeight: 600,
                                 '&:hover': {
-                                  backgroundColor: '#1565c0'
+                                  backgroundColor: '#08488C'
                                 }
                               }}
                             >
-                              Load More
+                              Load More Colleges
                             </Button>
                           </div>
                         </div>

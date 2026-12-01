@@ -13,7 +13,7 @@ body {
 .meritto-left {
   flex: 1;
   order: 2;
-  background: linear-gradient(to right, #ffffff, #9ff2ffda);
+  background: linear-gradient(to right, #ffffff, #F7F8FA);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -280,7 +280,7 @@ hr {
 
 /* Button Styles */
 .sign-in-btn, .search-btn {
-  background-color: #003366;
+  background-color: #0B5FBA;
   color: white;
   border: none;
   border-radius: 6px;
@@ -304,7 +304,7 @@ hr {
 }
 
 .sign-in-btn:hover, .search-btn:hover {
-  background-color: #002244;
+  background-color: #08488C;
   transform: translateY(-1px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
@@ -777,29 +777,34 @@ hr {
 
 
 .Explore-clg-3 button {
-  --bg: #0092FB; /* Button color */
-  --text: #fff;
-  --glow: rgba(0, 123, 255, 0.5);
+  /* Justdial reserves its signature yellow for the single highest-emphasis
+     conversion action on a page — this "Explore Offers" button IS that
+     action on the homepage, so it gets the yellow treatment that "Apply
+     Now" already has on the college cards (see CollegeCard.js). */
+  --bg: #FFC220;
+  --text: #1A1D29;
+  --glow: rgba(255, 194, 32, 0.5);
 
   display: inline-block;
   padding: 12px 28px;
-  background: linear-gradient(180deg, var(--bg), #002244);
+  background: var(--bg);
   color: var(--text);
   text-decoration: none;
   font-family: 'Poppins', sans-serif;
-  font-weight: 550;
+  font-weight: 700;
   border-radius: 8px;
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.2s ease;
   font-size: 160%;
 } 
 
 
 /* Hover pop + glow */
 .Explore-clg-3 button:hover {
+  background: #E8A800;
   transform: translateY(-3px);
-  box-shadow: 0 10px 30px rgba(0, 123, 255, 0.4);
+  box-shadow: 0 10px 30px rgba(255, 194, 32, 0.4);
 }
 
 /* Shining animation overlay */
@@ -872,16 +877,13 @@ hr {
   font-size: 1.5rem !important;
   font-weight: 400;
   line-height: 1.3;
-  color: #1A1729
-  ;
-  
+  color: #1A1D29;
   font-family: "Momo Trust Display", sans-serif;
-
 }
 
 .cursor {
   animation: blink 1s infinite;
-  color: #002244;
+  color: #0B5FBA;
 }
 
 @keyframes blink {

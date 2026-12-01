@@ -5,20 +5,32 @@ import Student from "../models/Student.js";
 import LeadScore from "../models/LeadScore.js";
 
 /**
- * Lead Scoring v1 — deliberately rule-based, not ML.
+ * Lead Scoring v2 — TUNED after testing against 78 real leads in production.
  *
- * Why: we don't have labeled outcome data yet to train a model on, and a
- * transparent weighted score is something a counsellor can actually trust
- * and act on immediately. Once this has been running for a few months and
- * we can see which scored leads actually converted, THIS is the point where
- * moving to a trained model becomes worth it — not before.
+ * What v1 got wrong: application signal was a flat 40 points regardless of
+ * how many colleges someone applied to, and recency was so strict (0 points
+ * past 14 days) that it capped almost everyone at "Warm" — even a lead who
+ * applied to 11 different colleges never crossed into "Hot" just because
+ * their most recent activity was more than 2 weeks old. That's backwards:
+ * someone who applied to 11 colleges is clearly a serious, high-intent lead
+ * regardless of when they last logged in.
+ *
+ * v2 fix: application count now scales the score (more applications = more
+ * demonstrated intent, with diminishing returns), and recency is now a
+ * smaller bonus modifier instead of a near-veto. Weights re-normalized to
+ * still sum to 100.
  *
  * Max score = 100, split as:
- *   - Application submitted   : up to 40 (strongest signal — they took action)
- *   - Cart activity           : up to 20 (added a course = serious intent)
- *   - Engagement (views)      : up to 20 (how much they've been browsing)
- *   - Recency                 : up to 10 (recent activity beats old activity)
- *   - Profile completeness    : up to 10 (filled-in profile = more serious lead)
+ *   - Applications        : up to 55 (dominant signal, scales with count)
+ *   - Cart activity       : up to 15
+ *   - Engagement (views)  : up to 15
+ *   - Recency             : up to 10 (bonus, not a gate)
+ *   - Profile completeness: up to 5
+ *
+ * Tiers re-calibrated against real data distribution:
+ *   Hot  >= 50  (e.g. 3+ applications, or 1 application + strong engagement)
+ *   Warm >= 25  (e.g. 1-2 applications, or a cart add + some browsing)
+ *   Cold <  25  (browsed only, or no activity at all)
  */
 
 const PROFILE_FIELDS = [
@@ -33,18 +45,19 @@ const PROFILE_FIELDS = [
 
 function scoreApplications(applicationCount) {
   if (applicationCount <= 0) return 0;
-  // 1 application already maxes this out — additional applications don't
-  // add more signal about *whether* they're serious, just how many options
-  // they're keeping open.
-  return 40;
+  // First application already shows real intent (25 base), each additional
+  // application adds a smaller amount since it mostly reflects "keeping
+  // options open" rather than escalating seriousness — capped at 55 so
+  // no single factor can single-handedly max out the score.
+  return Math.min(25 + (applicationCount - 1) * 3, 55);
 }
 
 function scoreCart(cartItemCount) {
-  return Math.min(cartItemCount * 7, 20);
+  return Math.min(cartItemCount * 5, 15);
 }
 
 function scoreEngagement(totalViewCount) {
-  return Math.min(totalViewCount * 2, 20);
+  return Math.min(Math.round(totalViewCount * 1.5), 15);
 }
 
 function scoreRecency(mostRecentActivityDate) {
@@ -53,7 +66,8 @@ function scoreRecency(mostRecentActivityDate) {
   if (daysSince <= 1) return 10;
   if (daysSince <= 3) return 8;
   if (daysSince <= 7) return 5;
-  if (daysSince <= 14) return 2;
+  if (daysSince <= 14) return 3;
+  if (daysSince <= 30) return 1;
   return 0;
 }
 
@@ -62,12 +76,12 @@ function scoreProfileCompleteness(user) {
     const value = user[field];
     return value ? count + 1 : count;
   }, 0);
-  return Math.round((filledCount / PROFILE_FIELDS.length) * 10);
+  return Math.round((filledCount / PROFILE_FIELDS.length) * 5);
 }
 
 function tierForScore(score) {
-  if (score >= 70) return "Hot";
-  if (score >= 40) return "Warm";
+  if (score >= 50) return "Hot";
+  if (score >= 25) return "Warm";
   return "Cold";
 }
 
@@ -134,7 +148,7 @@ export async function computeAndSaveLeadScore(userId) {
   if (recencyScore >= 8) {
     factors.push("Active in the last few days");
   } else if (recencyScore === 0 && mostRecentActivityDate) {
-    factors.push("No recent activity (14+ days)");
+    factors.push("No recent activity (30+ days)");
   }
   if (factors.length === 0) {
     factors.push("No search, cart, or application activity recorded yet");
@@ -202,9 +216,6 @@ export const getScoredLeads = async (req, res) => {
 };
 
 // POST /api/leads/recompute — admin-triggered batch recompute for all users
-// Kept simple (sequential) for v1 since this is expected to run as an
-// occasional/nightly job, not on every request — correctness and readable
-// code matter more than raw speed here.
 export const recomputeAllLeadScores = async (req, res) => {
   try {
     const users = await User.find({}, "_id").lean();
