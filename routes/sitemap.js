@@ -54,11 +54,11 @@ router.get("/sitemap.xml", async (req, res) => {
             { url: '/offer/', priority: '0.7', changefreq: 'weekly' },
             { url: '/education/education-loan/', priority: '0.6', changefreq: 'monthly' },
             { url: '/education/accommodation/', priority: '0.6', changefreq: 'monthly' },
-            { url: '/CompetitiveExams/', priority: '0.7', changefreq: 'weekly' },
+            { url: '/competitiveexams/', priority: '0.7', changefreq: 'weekly' },
+
             
             { url: '/studyabroad/', priority: '0.8', changefreq: 'weekly' },
             
-            { url: '/students/tests/', priority: '0.7', changefreq: 'weekly' },
             
             { url: '/blogs/', priority: '0.8', changefreq: 'daily' },
             
@@ -87,7 +87,7 @@ router.get("/sitemap.xml", async (req, res) => {
         try {
             // Only get colleges that have slugs and are active
             const colleges = await College.find({ 
-                slug: { $exists: true, $ne: null, $ne: '' }
+                slug: { $exists: true, $nin: [null, ''] }
             })
             .select('slug updatedAt')
             .sort({ updatedAt: -1 })
@@ -122,7 +122,7 @@ router.get("/sitemap.xml", async (req, res) => {
         // =============== DYNAMIC BLOG PAGES ===============
         try {
             const blogs = await Blog.find({ 
-                slug: { $exists: true, $ne: null, $ne: '' }
+                slug: { $exists: true, $nin: [null, ''] }
             })
             .select('slug updatedAt')
             .sort({ updatedAt: -1 })

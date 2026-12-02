@@ -33,11 +33,11 @@ export const createBlog = async (req, res) => {
     });
 
     const savedBlog = await newBlog.save();
-    
-    const message = status === 'published' 
-      ? "Blog published successfully" 
+
+    const message = status === 'published'
+      ? "Blog published successfully"
       : "Blog saved to drafts successfully";
-    
+
     res.status(201).json({
       success: true,
       message: message,
@@ -45,7 +45,7 @@ export const createBlog = async (req, res) => {
     });
   } catch (error) {
     console.error("❌ Error creating blog:", error);
-    
+
     if (error.name === 'ValidationError') {
       const errors = Object.values(error.errors).map(err => err.message);
       return res.status(400).json({
@@ -54,7 +54,7 @@ export const createBlog = async (req, res) => {
         errors: errors
       });
     }
-    
+
     if (error.code === 11000 && error.keyPattern.slug) {
       return res.status(400).json({
         success: false,
@@ -62,11 +62,11 @@ export const createBlog = async (req, res) => {
         error: "Duplicate slug"
       });
     }
-    
-    res.status(500).json({ 
+
+    res.status(500).json({
       success: false,
-      message: "Error creating blog", 
-      error: error.message 
+      message: "Error creating blog",
+      error: error.message
     });
   }
 };
@@ -77,12 +77,12 @@ export const getAllBlogs = async (req, res) => {
   try {
     const { category, featured, status, search, limit, exclude } = req.query;
     let query = {};
-    
+
     if (category && category !== 'all') query.category = category;
     if (featured === 'true') query.isFeatured = true;
     if (status && status !== 'all') query.status = status;
     if (exclude) query._id = { $ne: exclude };
-    
+
     if (search) {
       query.$or = [
         { title: { $regex: search, $options: 'i' } },
@@ -91,12 +91,12 @@ export const getAllBlogs = async (req, res) => {
         { author: { $regex: search, $options: 'i' } }
       ];
     }
-    
-    let queryBuilder = Blog.find(query).sort({ updatedAt: -1 });
+
+    let queryBuilder = Blog.find(query).sort({ createdAt: -1 });
     if (limit) queryBuilder = queryBuilder.limit(parseInt(limit));
-    
+
     const blogs = await queryBuilder.exec();
-    
+
     res.json({
       success: true,
       count: blogs.length,
@@ -104,10 +104,10 @@ export const getAllBlogs = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching blogs:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching blogs", 
-      error: error.message 
+      message: "Error fetching blogs",
+      error: error.message
     });
   }
 };
@@ -117,40 +117,40 @@ export const getAllBlogs = async (req, res) => {
 export const getBlogBySlug = async (req, res) => {
   try {
     const { slug } = req.params;
-    
-    let blog = await Blog.findOne({ 
+
+    let blog = await Blog.findOne({
       slug: slug,
-      status: 'published' 
+      status: 'published'
     });
-    
+
     if (!blog && slug.includes('-ml')) {
       const cleanSlug = slug.replace(/-ml[a-z0-9]+$/i, '');
-      blog = await Blog.findOne({ 
+      blog = await Blog.findOne({
         slug: cleanSlug,
-        status: 'published' 
+        status: 'published'
       });
     }
-    
+
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
-    
+
     blog.views = (blog.views || 0) + 1;
     await blog.save();
-    
+
     res.json({
       success: true,
       blog: blog
     });
   } catch (error) {
     console.error("Error fetching blog:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching blog", 
-      error: error.message 
+      message: "Error fetching blog",
+      error: error.message
     });
   }
 };
@@ -161,7 +161,7 @@ export const getBlogByCleanSlug = async (req, res) => {
   try {
     const { slug } = req.params;
     const cleanSlug = slug.replace(/-ml[a-z0-9]+$/i, '');
-    
+
     const blog = await Blog.findOne({
       $or: [
         { slug: cleanSlug },
@@ -169,39 +169,39 @@ export const getBlogByCleanSlug = async (req, res) => {
       ],
       status: 'published'
     });
-    
+
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
-    
+
     if (blog.slug !== cleanSlug && blog.slug.includes('-ml')) {
       const existingWithCleanSlug = await Blog.findOne({
         slug: cleanSlug,
         _id: { $ne: blog._id }
       });
-      
+
       if (!existingWithCleanSlug) {
         blog.slug = cleanSlug;
         await blog.save();
       }
     }
-    
+
     blog.views = (blog.views || 0) + 1;
     await blog.save();
-    
+
     res.json({
       success: true,
       blog: blog
     });
   } catch (error) {
     console.error("Error fetching blog:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching blog", 
-      error: error.message 
+      message: "Error fetching blog",
+      error: error.message
     });
   }
 };
@@ -212,44 +212,44 @@ export const publishBlog = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
-    
+
     if (blog.status === 'published') {
-      return res.status(400).json({ 
+      return res.status(400).json({
         success: false,
-        message: "Blog is already published" 
+        message: "Blog is already published"
       });
     }
-    
+
     if (!blog.image || blog.image.trim().length === 0) {
-      return res.status(400).json({ 
+      return res.status(400).json({
         success: false,
-        message: "Image is required to publish a blog" 
+        message: "Image is required to publish a blog"
       });
     }
-    
+
     if (!blog.content || blog.content.trim().length === 0) {
-      return res.status(400).json({ 
+      return res.status(400).json({
         success: false,
-        message: "Content is required to publish a blog" 
+        message: "Content is required to publish a blog"
       });
     }
-    
+
     blog.status = 'published';
     const publishedBlog = await blog.save();
-    
-    res.json({ 
+
+    res.json({
       success: true,
       message: "Blog published successfully",
       blog: publishedBlog
     });
   } catch (error) {
     console.error("Error publishing blog:", error);
-    
+
     if (error.code === 11000 && error.keyPattern.slug) {
       return res.status(500).json({
         success: false,
@@ -257,11 +257,11 @@ export const publishBlog = async (req, res) => {
         error: error.message
       });
     }
-    
-    res.status(500).json({ 
+
+    res.status(500).json({
       success: false,
-      message: "Error publishing blog", 
-      error: error.message 
+      message: "Error publishing blog",
+      error: error.message
     });
   }
 };
@@ -272,19 +272,19 @@ export const cleanBlogSlug = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
-    
+
     if (blog.status !== 'published') {
-      return res.status(400).json({ 
+      return res.status(400).json({
         success: false,
-        message: "Only published blogs can have slugs cleaned" 
+        message: "Only published blogs can have slugs cleaned"
       });
     }
-    
+
     const cleanSlug = blog.title
       .toLowerCase()
       .replace(/[^\w\s-]/g, '')
@@ -292,35 +292,35 @@ export const cleanBlogSlug = async (req, res) => {
       .replace(/-+/g, '-')
       .trim()
       .replace(/-ml[a-z0-9]+$/i, '');
-    
+
     const existingBlog = await Blog.findOne({
       slug: cleanSlug,
       _id: { $ne: blog._id },
       status: 'published'
     });
-    
+
     if (existingBlog) {
-      return res.status(400).json({ 
+      return res.status(400).json({
         success: false,
-        message: "Cannot clean slug - another blog already has this slug" 
+        message: "Cannot clean slug - another blog already has this slug"
       });
     }
-    
+
     blog.slug = cleanSlug;
     blog.updatedAt = new Date();
     const updatedBlog = await blog.save();
-    
-    res.json({ 
+
+    res.json({
       success: true,
       message: "Slug cleaned successfully",
       blog: updatedBlog
     });
   } catch (error) {
     console.error("Error cleaning slug:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error cleaning slug", 
-      error: error.message 
+      message: "Error cleaning slug",
+      error: error.message
     });
   }
 };
@@ -331,9 +331,9 @@ export const updateBlog = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
 
@@ -371,14 +371,14 @@ export const updateBlog = async (req, res) => {
     }
 
     const updatedBlog = await Blog.findByIdAndUpdate(
-      req.params.id, 
-      { $set: updateData }, 
-      { 
+      req.params.id,
+      { $set: updateData },
+      {
         new: true,
-        runValidators: true 
+        runValidators: true
       }
     );
-    
+
     res.json({
       success: true,
       message: "Blog updated successfully",
@@ -386,14 +386,14 @@ export const updateBlog = async (req, res) => {
     });
   } catch (error) {
     console.error("Error updating blog:", error);
-    
+
     if (error.code === 11000 && error.keyPattern.slug) {
-      return res.status(400).json({ 
+      return res.status(400).json({
         success: false,
-        message: "A blog with this title already exists" 
+        message: "A blog with this title already exists"
       });
     }
-    
+
     if (error.name === 'ValidationError') {
       const errors = Object.values(error.errors).map(err => err.message);
       return res.status(400).json({
@@ -402,11 +402,11 @@ export const updateBlog = async (req, res) => {
         errors: errors
       });
     }
-    
-    res.status(500).json({ 
+
+    res.status(500).json({
       success: false,
-      message: "Error updating blog", 
-      error: error.message 
+      message: "Error updating blog",
+      error: error.message
     });
   }
 };
@@ -415,11 +415,11 @@ export const updateBlog = async (req, res) => {
 // @route   GET /api/blogs/featured
 export const getFeaturedBlogs = async (req, res) => {
   try {
-    const blogs = await Blog.find({ 
+    const blogs = await Blog.find({
       isFeatured: true,
-      status: 'published' 
+      status: 'published'
     }).sort({ publishedAt: -1 }).limit(3);
-    
+
     res.json({
       success: true,
       count: blogs.length,
@@ -427,10 +427,10 @@ export const getFeaturedBlogs = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching featured blogs:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching featured blogs", 
-      error: error.message 
+      message: "Error fetching featured blogs",
+      error: error.message
     });
   }
 };
@@ -441,22 +441,22 @@ export const getBlogById = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
-    
+
     res.json({
       success: true,
       blog: blog
     });
   } catch (error) {
     console.error("Error fetching blog:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching blog", 
-      error: error.message 
+      message: "Error fetching blog",
+      error: error.message
     });
   }
 };
@@ -467,9 +467,9 @@ export const deleteBlog = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
 
@@ -480,17 +480,17 @@ export const deleteBlog = async (req, res) => {
     }
 
     await Blog.findByIdAndDelete(req.params.id);
-    
-    res.json({ 
+
+    res.json({
       success: true,
       message: "Blog deleted successfully"
     });
   } catch (error) {
     console.error("Error deleting blog:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error deleting blog", 
-      error: error.message 
+      message: "Error deleting blog",
+      error: error.message
     });
   }
 };
@@ -500,7 +500,7 @@ export const deleteBlog = async (req, res) => {
 export const getDraftBlogs = async (req, res) => {
   try {
     const drafts = await Blog.find({ status: 'draft' }).sort({ updatedAt: -1 });
-    
+
     res.json({
       success: true,
       count: drafts.length,
@@ -508,10 +508,10 @@ export const getDraftBlogs = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching drafts:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching drafts", 
-      error: error.message 
+      message: "Error fetching drafts",
+      error: error.message
     });
   }
 };
@@ -521,7 +521,7 @@ export const getDraftBlogs = async (req, res) => {
 export const getPublishedBlogs = async (req, res) => {
   try {
     const blogs = await Blog.find({ status: 'published' }).sort({ publishedAt: -1 });
-    
+
     res.json({
       success: true,
       count: blogs.length,
@@ -529,10 +529,10 @@ export const getPublishedBlogs = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching published blogs:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching published blogs", 
-      error: error.message 
+      message: "Error fetching published blogs",
+      error: error.message
     });
   }
 };
@@ -544,18 +544,18 @@ export const getBlogStats = async (req, res) => {
     const totalBlogs = await Blog.countDocuments();
     const publishedBlogs = await Blog.countDocuments({ status: 'published' });
     const draftBlogs = await Blog.countDocuments({ status: 'draft' });
-    const featuredBlogs = await Blog.countDocuments({ 
+    const featuredBlogs = await Blog.countDocuments({
       isFeatured: true,
-      status: 'published' 
+      status: 'published'
     });
-    
+
     const viewsResult = await Blog.aggregate([
       { $match: { status: 'published' } },
       { $group: { _id: null, totalViews: { $sum: "$views" } } }
     ]);
-    
+
     const totalViews = viewsResult.length > 0 ? viewsResult[0].totalViews : 0;
-    
+
     res.json({
       success: true,
       total: totalBlogs,
@@ -566,10 +566,10 @@ export const getBlogStats = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching blog stats:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error fetching blog statistics", 
-      error: error.message 
+      message: "Error fetching blog statistics",
+      error: error.message
     });
   }
 };
@@ -580,7 +580,7 @@ export const checkSlug = async (req, res) => {
   try {
     const { slug } = req.params;
     const blog = await Blog.findOne({ slug: slug });
-    
+
     res.json({
       success: true,
       exists: !!blog,
@@ -602,33 +602,33 @@ export const unpublishBlog = async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
     if (!blog) {
-      return res.status(404).json({ 
+      return res.status(404).json({
         success: false,
-        message: "Blog not found" 
+        message: "Blog not found"
       });
     }
-    
+
     if (blog.status === 'draft') {
-      return res.status(400).json({ 
+      return res.status(400).json({
         success: false,
-        message: "Blog is already a draft" 
+        message: "Blog is already a draft"
       });
     }
-    
+
     blog.status = 'draft';
     const unpublishedBlog = await blog.save();
-    
-    res.json({ 
+
+    res.json({
       success: true,
       message: "Blog moved to drafts",
       blog: unpublishedBlog
     });
   } catch (error) {
     console.error("Error unpublishing blog:", error);
-    res.status(500).json({ 
+    res.status(500).json({
       success: false,
-      message: "Error unpublishing blog", 
-      error: error.message 
+      message: "Error unpublishing blog",
+      error: error.message
     });
   }
 };
