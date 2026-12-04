@@ -239,9 +239,7 @@ export const getUserApplications = async (req, res) => {
       .populate('collegeStatuses.college', 'name slug')
       .sort({ createdAt: -1 });
 
-    if (!applications || applications.length === 0) {
-      return res.status(404).json({ message: 'No applications found for this user.' });
-    }
+   
 
     // Send full raw data (no formatting)
     res.status(200).json(applications);
