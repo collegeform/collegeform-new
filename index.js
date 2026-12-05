@@ -45,12 +45,8 @@ import recommendationRoutes from './routes/recommendationRoutes.js';
 import adminCoachingRoutes from './routes/adminCoachingRoutes.js';
 
 import { startCleanupService } from './services/cleanupService.js';
-import {
-  blogCanonicalFix,
-  canonicalRedirectMiddleware,
-  seoMiddleware,
-  debugSeoMiddleware
-} from './middleware/seoMiddleware.js';
+import { blogCanonicalFix, seoMiddleware, debugSeoMiddleware } from './middleware/seoMiddleware.js';
+import { canonicalRedirectMiddleware } from './middleware/canonicalRedirect.js';
 
 // Load environment variables
 dotenv.config();

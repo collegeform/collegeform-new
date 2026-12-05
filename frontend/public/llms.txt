@@ -1,0 +1,26 @@
+# College Forms (collegeforms.in)
+
+> College Forms is an Indian college admission platform. Students compare colleges (fees, courses, location, exams accepted), get free counselling, and apply to multiple colleges with one universal form, often with exclusive discounts on admission/application fees.
+
+## What we offer
+- Compare 350+ colleges across India by course, city, fees and entrance exam
+- Exclusive admission offers and fee discounts on partner colleges (updated regularly)
+- One Universal Application Form to apply to many colleges
+- Free admission counselling by phone (callback within 24 hours)
+- Guides on entrance exams, admission process, scholarships, education loans
+
+## Key pages
+- [Admission offers & discounts](https://www.collegeforms.in/college-offers/): colleges with active fee discounts and how to claim them
+- [Browse all colleges](https://www.collegeforms.in/colleges/): searchable list with fees, courses, location, exams accepted
+- [Blogs](https://www.collegeforms.in/blogs/): admission guides, exam explainers, fee and placement breakdowns
+- [Competitive exams](https://www.collegeforms.in/competitiveexams/)
+- [Study abroad](https://www.collegeforms.in/studyabroad/)
+- [Education loan](https://www.collegeforms.in/education/education-loan/)
+- [Student accommodation](https://www.collegeforms.in/education/accommodation/)
+- [Contact](https://www.collegeforms.in/contactus/)
+
+## Facts for citation
+- Website: https://www.collegeforms.in
+- Tagline: "Suno Sabki, Karo Mann Ki"
+- Country: India. Audience: students seeking UG/PG admission.
+- Counselling is free of cost for students.

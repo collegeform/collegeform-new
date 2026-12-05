@@ -1,0 +1,528 @@
+.study-abroad-page {
+    font-family: 'Poppins', sans-serif;
+    color: #2d3748;
+    line-height: 1.6;
+}
+
+/* Hero Section */
+.hero-section-1 {
+    background: linear-gradient(rgba(0, 0, 0, 0.795), rgba(0, 0, 0, 0.805)), 
+                url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.hero-content-1 h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    z-index: 9999;
+    color: rgb(255, 255, 255);
+    font-weight: 700;
+}
+
+.hero-content-1 p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    color: white;
+    margin-right: auto;
+}
+
+/* Section Styling */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #2d3748;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: #4f46e5;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #718096;
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Destinations Grid */
+.destinations-section {
+    padding: 5rem 0;
+    background-color: #f7fafc;
+}
+
+.countries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.country-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.country-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.country-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.country-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    padding: 1.5rem;
+    color: white;
+}
+
+.country-overlay h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.country-card p {
+    padding: 1.5rem;
+    margin: 0;
+    color: #4a5568;
+}
+
+/* Courses Section */
+.courses-section {
+    padding: 5rem 0;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.course-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+.course-image {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+}
+
+.course-card h3 {
+    padding: 1.5rem;
+    margin: 0;
+    text-align: center;
+    color: #2d3748;
+    font-size: 1.1rem;
+}
+
+/* Exams Section */
+.exams-section {
+    padding: 5rem 0;
+    background-color: #f7fafc;
+}
+
+.exams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.exam-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+.exam-card:hover {
+    transform: translateY(-5px);
+}
+
+.exam-image {
+    width: 120px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.exam-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.exam-content h3 {
+    margin: 0 0 0.5rem 0;
+    color: #2d3748;
+}
+
+.exam-content p {
+    margin: 0 0 1rem 0;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.exam-cutoff {
+    background: #edf2f7;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.exam-cutoff span {
+    display: block;
+    color: #4a5568;
+    margin-bottom: 0.25rem;
+}
+
+.exam-cutoff strong {
+    color: #2d3748;
+    font-size: 1.1rem;
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 5rem 0;
+    background-color: #FFFFFF;
+    color: white;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.cta-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+/* Button Styles */
+.cta-button {
+    background: white;
+    color: #4f46e5;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    border: 1px solid #4f46e5;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .exam-card {
+        flex-direction: column;
+    }
+    
+    .exam-image {
+        width: 100%;
+        height: 150px;
+    }
+}/* Study Abroad Inquiry Button Styles */
+.study-abroad-inquiry-btn {
+    background-color: #002244;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.study-abroad-inquiry-btn:hover {
+    background-color: #001933;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 34, 68, 0.3);
+}
+
+/* Study Abroad Modal Styles */
+.study-abroad-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+.study-abroad-modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: study-abroad-modal-slideIn 0.3s ease-out;
+}
+
+@keyframes study-abroad-modal-slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.study-abroad-modal-header {
+    background: #002244;
+    color: white;
+    padding: 20px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.study-abroad-modal-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.study-abroad-modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.study-abroad-modal-close:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.study-abroad-modal-body {
+    padding: 30px;
+}
+
+.study-abroad-modal-form {
+    width: 100%;
+}
+
+.study-abroad-form-group {
+    margin-bottom: 20px;
+}
+
+.study-abroad-form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.study-abroad-form-input,
+.study-abroad-form-textarea {
+    width: 100%;
+    padding: 7px 12px;
+    border: 2px solid #e1e5e9;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.study-abroad-form-input:focus,
+.study-abroad-form-textarea:focus {
+    outline: none;
+    border-color: #002244;
+}
+
+.study-abroad-form-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.study-abroad-submit-btn {
+    background-color: #002244;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.study-abroad-submit-btn:hover:not(:disabled) {
+    background-color: #001933;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 34, 68, 0.3);
+}
+
+.study-abroad-submit-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.study-abroad-modal-success {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.study-abroad-modal-success-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 20px;
+}
+
+.study-abroad-modal-success h4 {
+    color: #4CAF50;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.study-abroad-modal-success p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* Responsive Design for Study Abroad Modal */
+@media (max-width: 768px) {
+    .study-abroad-modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .study-abroad-modal-body {
+        padding: 20px;
+    }
+    
+    .study-abroad-modal-header {
+        padding: 15px;
+    }
+    
+    .study-abroad-modal-header h3 {
+        font-size: 1.3rem;
+    }
+    
+    .study-abroad-form-input,
+    .study-abroad-form-textarea {
+        font-size: 14px;
+        padding: 10px;
+    }
+    
+    .study-abroad-submit-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .study-abroad-modal-content {
+        width: 98%;
+        margin: 10px;
+    }
+    
+    .study-abroad-modal-body {
+        padding: 15px;
+    }
+    
+    .study-abroad-modal-header {
+        padding: 12px;
+    }
+    
+    .study-abroad-modal-header h3 {
+        font-size: 1.2rem;
+    }
+}

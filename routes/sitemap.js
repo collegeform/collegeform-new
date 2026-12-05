@@ -4,6 +4,8 @@ import Blog from "../models/Blog.js";
 
 const router = express.Router();
 const BASE_URL = "https://www.collegeforms.in";
+// Static pages: update this date only when you really change those pages
+const STATIC_LASTMOD = "2026-12-01";
 
 // Helper to escape XML special characters
 const escapeXml = (unsafe) => {
@@ -51,6 +53,7 @@ router.get("/sitemap.xml", async (req, res) => {
             { url: '/', priority: '1.0', changefreq: 'daily' },
             
             { url: '/colleges/', priority: '0.9', changefreq: 'daily' },
+            { url: '/college-offers/', priority: '0.9', changefreq: 'daily', lastmod: new Date() },
             { url: '/offer/', priority: '0.7', changefreq: 'weekly' },
             { url: '/education/education-loan/', priority: '0.6', changefreq: 'monthly' },
             { url: '/education/accommodation/', priority: '0.6', changefreq: 'monthly' },
@@ -77,7 +80,7 @@ router.get("/sitemap.xml", async (req, res) => {
             const fullUrl = ensureTrailingSlash(`${BASE_URL}${page.url}`);
             xml += `  <url>\n`;
             xml += `    <loc>${fullUrl}</loc>\n`;
-            xml += `    <lastmod>${formatDate(new Date())}</lastmod>\n`;
+            xml += `    <lastmod>${formatDate(page.lastmod || STATIC_LASTMOD)}</lastmod>\n`;
             xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
             xml += `    <priority>${page.priority}</priority>\n`;
             xml += `  </url>\n`;
@@ -87,7 +90,8 @@ router.get("/sitemap.xml", async (req, res) => {
         try {
             // Only get colleges that have slugs and are active
             const colleges = await College.find({ 
-                slug: { $exists: true, $nin: [null, ''] }
+                slug: { $exists: true, $nin: [null, ''] },
+                description: { $exists: true, $nin: [null, ''] }
             })
             .select('slug updatedAt')
             .sort({ updatedAt: -1 })
@@ -122,7 +126,8 @@ router.get("/sitemap.xml", async (req, res) => {
         // =============== DYNAMIC BLOG PAGES ===============
         try {
             const blogs = await Blog.find({ 
-                slug: { $exists: true, $nin: [null, ''] }
+                slug: { $exists: true, $nin: [null, ''] },
+                status: 'published'
             })
             .select('slug updatedAt')
             .sort({ updatedAt: -1 })
