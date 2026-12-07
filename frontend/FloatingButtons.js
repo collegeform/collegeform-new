@@ -25,7 +25,7 @@ export default function FloatingButtons() {
 
         <li>
           <a
-            href="https://www.instagram.com/collegeforms_official?igsh=NmxmaTFudHV3cHFv"
+            href="https://www.instagram.com/collegeforms.in?bqrl=MWMzN3B1ZXY5Mzhydg%3D%3D"
             target="_blank"
             rel="noopener noreferrer"
             className="social-instagram"
