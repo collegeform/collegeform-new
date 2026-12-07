@@ -118,7 +118,7 @@ const SEO = ({
             "https://www.facebook.com/collegeforms",
             "https://twitter.com/CollegeForms",
             "https://www.linkedin.com/company/collegeforms",
-            "https://www.instagram.com/collegeforms"
+            "https://www.instagram.com/collegeforms.in?bqrl=MWMzN3B1ZXY5Mzhydg%3D%3D"
           ]
         })}
       </script>
