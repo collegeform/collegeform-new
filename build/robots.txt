@@ -1,0 +1,36 @@
+# Robots.txt for College Forms
+User-agent: *
+Allow: /
+Allow: /uploads/
+Allow: /static/
+
+# Private / non-content areas
+Disallow: /admin/
+Disallow: /partner/
+Disallow: /user/
+Disallow: /step
+Disallow: /cart
+Disallow: /myaccount
+Disallow: /api/
+Disallow: /*?utm_
+Disallow: /*&utm_
+
+# AI search / answer-engine crawlers: welcome
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.collegeforms.in/sitemap.xml
